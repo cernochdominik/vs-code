@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+         html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+        .help{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6%;
+            background-color: yellow;
+            display: flex;
+            align-items: center;
+        }
+        .Animace{
+            display: flex;
+            gap: 50px;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: max-content;
+            animation: posun 10s linear infinite;
+        }
+        @keyframes posun {
+            from {
+            transform: translateX(100vw);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+        }
+        .nadpis{
+            text-align: center;
+            margin-top: 6%;
+            text-decoration: underline;
+        }
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover {
+            cursor: pointer;
+        }
+        .botky div:hover h2 {
+            color: aqua;
+        }
+        .botky div:hover .cena {
+            color: black;
+        }
+        .botky .cena {
+            font-size: 24px;
+        }
+        .odkazy{
+            background-color: black;
+            display: flex;
+            text-align: center;
+            margin-top: 3%;
+            gap: 10%;
+            justify-content: center;
+        }
+        .odkazy h1 {
+            position: relative;
+            text-decoration: none;
+            color: aqua;
+            display: inline-block;
+        }
+        .odkazy h1::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: aqua;
+            bottom: -5px;
+            left: 0;
+            transition: 0.5s;
+        }
+        .odkazy h1:hover::after {
+            width: 100%;
+        }
+        .cisla {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .cisla a {
+            text-decoration: none;
+            color: black;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .cisla a.aktivni {
+            background-color:rgb(221, 211, 211);
+            color: white;
+        }
+        .cisla a:hover {
+            color: aqua;
+            background-color: gray;
+        }
+        .seznamadresy{
+            margin-left: 17%;
+        }
+        .seznamadresy:has(p:nth-child(-n+3):hover) p:nth-child(-n+3) {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(5):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(6):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .newsletter {
+            width: 600px;
+            margin: 100px auto;
+            margin-left: 65%;
+            margin-top: -10%;
+        }
+
+        .newsletter h2 {
+            font-size: 22px;
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        .email {
+            display: flex;
+            gap: 15px;
+        }
+
+        .email input {
+            width: 400px;
+            height: 55px;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding-left: 15px;
+            font-size: 16px;
+        }
+        .email button {
+            background: #eeb52e;
+            border: none;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 0 25px;
+            cursor: pointer;
+        }
+        .email button:hover {
+            background: #d99c15;
+        }
+        .spike{
+            margin-left: 17%;
+            font-size: 30px;
+            font-family: fantasy;
+            color: orange;
+            text-shadow: 5px 5px 5px black;
+        }
+         .platba{
+            margin-left: 70%;
+            margin-top: -3%;
+        }
+        .cookies{
+            margin-left: 86%;
+            margin-top: -2.5%;
+            transition: 0.2;
+            cursor: pointer;
+        }
+        .cookies:hover{
+            color: aqua;
+            text-decoration: underline;
+        }
+        .animace2 p{
+            transition: 0.1s;
+            cursor: pointer;
+            min-height: 25px;
+        }
+        .animace2 p:hover{
+            text-decoration: underline;
+            color: aqua;
+        }
+        .HOME{
+            color: green;
+            text-align: center;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .HOME:hover{
+            color: aqua;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="help">
+        <div class="Animace">
+            <span>Air Jordan 1Low</span>
+            <span>Air Jordan 1Mid</span>
+            <span>Air Jordan 1High</span>
+            <span>Air Jordan 4</span>
+        </div>
+    </div>
+
+    <div class="odkazy">
+        <h1 onclick="LOW()">Air Jordan 1low</h1>
+        <h1 onclick="High()">Air Jordan 1High</h1>
+        <h1 onclick="omaba()">Air Jordan 4</h1>
+    </div>
+
+    <h1 class="HOME" onclick="H()">HOME</h1>
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+
+   <script>
+        function LOW() {
+            window.location.href = "Jordan.html";
+        }
+    </script>
+
+     <script>
+        function High() {
+            window.location.href = "Hight Jordan.html";
+        }
+    </script>
+
+    <script>
+       function omaba() {
+            window.location.href = "Air Jordan 4.html";
+        }
+    </script>
+
+    <h1 class="nadpis">Air Jordan 1Mid</h1>
+
+   <div class="botky">
+        <div>
+            <img src="tezke.webp" width="262">
+            <h2>Jordan 1 Mid SE Dark Pony (GS)</h2>
+            <h2 class="cena">2,590 Kč</h2>
+        </div>
+
+        <div>
+            <img src="mo.webp" width="250">
+            <h2>Jordan 1 Mid SE French Blue Light</h2>
+            <h2>Steel (GS)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="r.webp" width="250">
+            <h2>Jordan 1 Mid White Black Red</h2>
+            <h2>(2022)</h2>
+            <h2 class="cena">4,490 Kč  </h2> 
+        </div>
+
+        <div>
+            <img src="re.webp" width="282">
+            <h2>Jordan 1 Mid Chicago Toe</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+    
+    <div class="botky">
+        <div>
+            <img src="g.webp" width="250">
+            <h2>Jordan 1 Mid Diamond Shorts</h2>
+            <h2 class="cena">1,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="be.webp" width="250">
+            <h2>Jordan 1 Mid Reverse Panda</h2>
+            <h2 class="cena">3,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="ze.webp" width="264">
+            <h2>Jordan 1 Mid Baroque Brown</h2>
+            <h2>Black</h2>
+            <h2 class="cena">3,290 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="bes.webp" width="250">
+            <h2>Jordan 1 Mid White Black Racer</h2>
+            <h2> Blue</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="beds.webp" width="250">
+            <h2>Jordan 1 Mid SE Orange Suede (GS)</h2>
+            <h2 class="cena">3,190 Kč</h2>
+        </div>
+
+        <div>
+            <img src="zlutoucke.webp" width="270">
+            <h2>Jordan 1 Mid Taxi</h2>
+            <h2 class="cena">2,190 Kč</h2>
+        </div>
+
+        <div>
+            <img src="td.webp" width="250">
+            <h2>Jordan 1 Mid Stealth (Women's)</h2>
+            <h2 class="cena">3,290 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="kr.webp" width="250">
+            <h2>Jordan 1 Mid SE Oxidized Green</h2>
+            <h2 class="cena">3,290 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="cers.webp" width="250">
+            <h2>Jordan 1 Mid Gym Red Black Toe</h2>
+            <h2 class="cena">3,390 Kč</h2>
+        </div>
+
+        <div>
+            <img src="oy.webp" width="250">
+            <h2>Jordan 1 Mid Schematic (GS)</h2>
+            <h2 class="cena">4,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="bl.webp" width="250">
+            <h2>Air Jordan 1 Mid Neutral Grey</h2>
+            <h2 class="cena">3,490 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="bs.webp" width="286">
+            <h2>Jordan 1 Mid Sneakersnstuff</h2>
+            <h2>20th Anniversary</h2>
+            <h2 class="cena">4,990 Kč</h2>
+        </div>
+    </div>
+    
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="tm.webp" width="250">
+            <h2>Jordan 1 Mid Shadow (Women's)</h2>
+            <h2 class="cena">3,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="pe.webp" width="250">
+            <h2>Jordan 1 Mid SE Elephant Print</h2>
+            <h2 class="cena">3,790 Kč</h2>
+        </div>
+
+        <div>
+            <img src="te.webp" width="250">
+            <h2>Jordan 1 Mid SE White Pine Green</h2>
+            <h2>Smoke Grey (GS)</h2>
+            <h2 class="cena">2,890 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="bla.webp" width="250">
+            <h2>Jordan 1 Mid Triple Black</h2>
+            <h2 class="cena">2,290 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+     <div class="botky">
+        <div>
+            <img src="ruk.webp" width="250">
+            <h2>Jordan 1 Mid Fierce Pink (GS)</h2>
+            <h2 class="cena">3,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="mod.webp" width="250">
+            <h2>Jordan 1 Mid Aquatone (GS)</h2>
+            <h2 class="cena">2,790 Kč</h2>
+        </div>
+
+        <div>
+            <img src="z.webp" width="250">
+            <h2>Jordan 1 Mid White Pure Platinum</h2>
+            <h2> Pine Green (GS)</h2>
+            <h2 class="cena">2,290 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="rsfa.webp" width="250">
+            <h2>Jordan 1 Mid Elemental Pink Iced</h2>
+            <h2>Carmine (Women's)</h2>
+            <h2 class="cena">3,690 Kč</h2>
+        </div>
+    </div>
+    
+    <div class="cisla">
+        <a class="aktivni" href="strana1.html">1</a>
+        <a onclick="dvojkkka()" href="dvojkkka.html">2</a>
+    </div>
+
+    <script>
+        function dvojkkka() {
+            window.location.href = "dvojkkka.html";
+        }
+    </script>
+
+    
+    
+    <h1 style="margin-left: 30%;">Air Jordan 1 Mid – dostupnější cesta k jedničkám</h1>
+
+    <div style="margin-left: 30%;">
+        <p>Mid je zlatá střední cesta mezi Low a High. Má kotník skoro jako High, ale vychází v mnohem větším množství barev a za příjemnější cenu.</p>
+        <p>Poznáš ho podle loga Jumpman na jazyku a o něco nižšího střihu.</p>
+    </div>
+
+    <div style="margin-left: 30%;">
+        <h1>Proč si vybrat Mid</h1>
+        <p>Velký výběr barev – od klasického Chicago Toe po pastelové dámské modely.</p>
+        <p>Dámské (W) a dětské (GS) velikosti, takže je sladíš celá rodina.</p>
+        <p>Pohodlí na celý den díky polstrovanému límci.</p>
+
+        <h1>Velikost</h1>
+        <p>Ber stejné číslo jako u ostatních Nike. GS velikosti končí zhruba u EU 40, větší páry hledej mezi pánskými.</p>
+        <p>Porovnej s Jordan 1 High OG nebo se podívej na nízké Jordan 1 Low.</p>
+    </div>
+
+    <hr>
+
+    <h1 style="margin-left: 17%;">Adresa</h1>
+
+    <div class="seznamadresy">
+        <p onclick="map()">Havelská 522/6</p>
+        <p onclick="map()">Praha 1 - Staré Město,</p>
+        <p onclick="map()">110 00</p>
+        <p>PO-NE | 11:00-20:00</p>
+        <p>+420 604 874 455</p>
+        <p>zakaznik@spikeprague.cz</p>
+            <div style="gap: 1%; display: flex;">
+                <img src="Instagram_logo_2022.svg" width="30">
+                <img src="discord.png" width="30">
+                <img src="pos.jpg" width="30">
+                <img src="fb.png" width="30">
+                <img src="tiktok-icon2.png" width="30">
+                <img src="Youtube_logo.png" width="40">
+            </div>
+    </div>
+
+    <script>
+         function map() {
+            window.location.href = "mapa.html";
+        }
+    </script>
+
+    <h1 style="margin-left: 47%; margin-top: -18.5%;">Informace</h1>
+
+    <div style="margin-left: 47%;" class="animace2">
+        <p onclick="podminky()">Obchodní podmínky</p>
+        <p onclick="podminkyochrany()">Podmínky ochrany osobních údajů</p>
+        <p onclick="formular()">kontaktní formulář</p>
+        <p onclick="reklamace()">Reklamace a vrácení zboží</p>
+        <p onclick="H()">HOME</p>
+    </div>
+
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+
+
+
+    <script>
+        function formular() {
+            window.location.href = "kontaktni formular.html";
+        }
+    </script>
+
+    <script>
+        function reklamace() {
+            window.location.href = "reklamace.html";
+        }
+    </script>
+
+    <script>
+        function podminky() {
+            window.location.href = "obchodni podminky.html";
+        }
+    </script>
+
+    <script>
+        function podminkyochrany() {
+            window.location.href = "obchodnipodminky.html";
+        }
+    </script>
+
+    <div class="newsletter">
+        <h2>NEWSLETTER</h2>
+
+        <div class="email">
+            <input type="email" placeholder="Váš e-mail">
+            <button>ODEBÍRAT</button>
+        </div>
+    </div>
+
+    <hr>
+
+    
+        <p class="spike"><em>SPIKE</em></p> 
+
+        <p style="margin-top: -3.6%; margin-left: 24%;">© Spike Prague. Všechna práva vyhrazena.</p>
+  
+    <div class="platba">
+        <img src="visa.png" width="50">
+        <img src="mas.svg" width="50">
+        <img src="pay.png" width="50">
+        <img src="dobírka.jpg" width="50">
+    </div>
+
+    <p class="cookies">Nastavení cookies</p>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(at 85% 90%, #f0c5, #0000 45%),
+                radial-gradient(at 85% 10%, #50b, #07070c 70%);
+            font-family: inherit;
+        }
+        body{
+            min-height: 100vh;
+        }
+        .card{
+            width: 600px;
+            padding: 64px 56px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, 15);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 0 80px #f0c4;
+            text-align: center;
+            animation: glow 3s ease-in-out infinite alternate;
+
+        }
+        h1{
+            font-size: 54px;
+            margin: 0;
+            color: purple;
+        }
+        p{
+            color: #50b;
+            font-family: 26px;
+            margin: 12px 0 26px;
+        }
+        input{
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            border: 2px solid purple;
+            background: #ffff0d;
+            color: #50b;
+            font-size: 26px;
+        }
+        input:focus{
+            border-color: #50b;
+            outline: 0;
+        }
+        button{
+            
+            width: 100%;
+            padding: 26px;
+            border: 0;
+            border-radius: 20px;
+            font: 700 28px Inter;
+            color: #e209ff;
+            background: linear-gradient(135deg, #ffff0d, #50b);
+            background-size: 200% 200%;
+            box-shadow: 0 0 40px #9b9b18;
+            animation: flow 3s ease-in-out infinite alternate;
+        }
+        a{
+            display: block;
+            margin-top: 28px;
+            color: #ffff0d;
+            font-size: 22px;
+        }
+        @keyframes flow {
+            to {background-position: 100% 100%;}
+        }
+        @keyframes glow {
+            to {box-shadow: O O 130px #50b;}
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue</p>
+        <input placeholder="Email">
+        <input placeholder="password" type="password">
+        <button>Sign In</button>
+        <a>Forgot password</a>
+    </main>
+</body>
+</html>

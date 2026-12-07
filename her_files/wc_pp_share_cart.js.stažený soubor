@@ -1,0 +1,25 @@
+jQuery(document).ready(function ($) {
+    $('#pp-share-cart-btn').on('click', function (e) {
+        e.preventDefault();
+        $(this).attr('disabled', true).prepend('<i class="fa-light fa-spinner fa-spin"></i> ');
+
+        $.post(share_cart_ajax.ajax_url, { action: 'generate_share_url' }, function (response) {
+            if (response.success) {
+                var shareUrl = response.data.url;
+                
+                $('#pp-share-cart-btn').hide();
+                $('#pp-share-cart-url').show().find('input').val(shareUrl);
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(shareUrl);
+                }
+            }
+        });
+    });
+
+    // Reset the share link when the cart updates
+    $(document.body).on('updated_wc_div', function () {
+        $('#pp-share-cart-btn').show().attr('disabled', false).find('i.fa-spinner').remove();
+        $('#pp-share-cart-url').hide().find('input').val('');
+    });
+});

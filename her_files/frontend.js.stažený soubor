@@ -1,0 +1,507 @@
+/* global fgf_frontend_params, lightcase */
+
+jQuery(function ($) {
+	'use strict';
+
+	if (typeof fgf_frontend_params === 'undefined') {
+		return false;
+	}
+
+	var FGF_Frontend = {
+		stopped_place_order:true,
+		init: function ( ) {
+			$(document).on('click', '.fgf_pagination', this.manual_gift_pagination);
+			// Block the manual gift products.
+			$(document).on('click', '.fgf-add-manual-gift-product', this.block_manual_gift_products);
+			// Add a gift product via ajax.
+			$(document).on('click', '.fgf-add-manual-gift-product', this.add_gift_product_ajax);
+			// Add the gift product via dropdown.
+			$(document).on('click', '.fgf-add-gift-product', this.add_manually_gift_product);
+			// Show the dropdown options.
+			$(document).on('click', '.fgf-dropdown-default-option-wrapper', this.toggle_dropdown_options);
+			// Select the dropdown selection option.
+			$(document).on('click', '.fgf-dropdown-option-content', this.select_dropdown_option);
+			// Hide the dropdown options when click outside the element.
+			$(document).on('click', this.hide_dropdown_option);
+			// Add the gift product via dropdown.
+			$(document).on('change', '.fgf-gift-product-selection', this.handle_automatic_gift_product);
+			// Add the gift product via dropdown.
+			$(document).on('change', '.fgf-product-variations', this.handle_variation_gift_product);
+			//Update the cart when updating shipping.
+			$(document.body).on('updated_shipping_method', this.updated_shipping_method);
+			// Initialize the third party library after cart updated.
+			$(document.body).on('updated_wc_div', this.reinitialize_require_library);
+			// Update gift details in the checkout page after updated checkout.
+			$(document.body).on('updated_checkout', this.update_gift_details_in_checkout);
+
+			// Show variation data.
+			$(document).on('show_variation', this.onFoundVariation);
+			$(document).on('hide_variation', this.onResetVariation);
+
+			// Prevent place order.
+			$(document).on('click','#place_order', this.prevent_place_order);
+			$(document.body).on('fgf_lightcase_closed', this.maybe_trigger_place_order);
+
+		}, onFoundVariation: function (evt, variation, purchasable) {
+			FGF_Frontend.onResetVariation();
+
+			if (variation.fgf_free_gifts) {
+				var notices_wrapper=$('.fgf-bogo-single-product-eligible-notices-wrapper');
+				if (notices_wrapper.find('.fgf-variation-bogo-eligible-notices-wrapper').length) {
+					notices_wrapper.find('.fgf-variation-bogo-eligible-notices-wrapper').html(variation.fgf_free_gifts);
+				} else {
+					$('<div />', { class: 'fgf-variation-bogo-eligible-notices-wrapper' }).appendTo('.fgf-bogo-single-product-eligible-notices-wrapper');
+					notices_wrapper.find('.fgf-bogo-eligible-notice').hide();
+					notices_wrapper.find('.fgf-variation-bogo-eligible-notices-wrapper').html(variation.fgf_free_gifts);
+				}
+			}
+
+		}, onResetVariation: function (evt) {
+			var notices_wrapper=$('.fgf-bogo-single-product-eligible-notices-wrapper');
+			notices_wrapper.find('.fgf-variation-bogo-eligible-notices-wrapper').remove();
+			notices_wrapper.find('.fgf-bogo-eligible-notice').show();
+		},updated_shipping_method: function ( ) {
+			console.log('');
+			$(document.body).trigger('wc_update_cart');
+		}, reinitialize_require_library: function () {
+			$(document.body).trigger('fgf-enhanced-carousel');
+		}, update_gift_details_in_checkout: function (e, data) {
+			if (data && data.fragments) {
+				if (data.fragments.fgf_notices_html) {
+					$('#fgf-checkout-gift-notices-wrapper').replaceWith(data.fragments.fgf_notices_html);
+				}
+
+				if (data.fragments.fgf_gift_details_html) {
+					$('#fgf-checkout-gift-details-wrapper').replaceWith(data.fragments.fgf_gift_details_html);
+					FGF_Frontend.reinitialize_require_library();
+				}
+
+				if (data.fragments.fgf_progress_bar_html) {
+					$('#fgf-checkout-progress-bar-wrapper').replaceWith(data.fragments.fgf_progress_bar_html);
+				}
+
+				if (data.fragments.fgf_eligible_popup_modals_html) {
+					$('#fgf-checkout-eligible-popup-modals-wrapper').replaceWith(data.fragments.fgf_eligible_popup_modals_html);
+				}
+			}
+		}, block_manual_gift_products: function (event) {
+			var $this = $(event.currentTarget),
+					wrapper = $this.closest('.fgf_gift_products_wrapper');
+
+			if (isBlockCart() || 'yes' === fgf_frontend_params.ajax_add_to_cart || '2' !== fgf_frontend_params.quantity_field_enabled) {
+				return true;
+			}
+
+			FGF_Frontend.block(wrapper);
+			return true;
+		}, add_gift_product_ajax: function (event) {
+			if (!isBlockCart() && 'yes' !== fgf_frontend_params.ajax_add_to_cart && '2' === fgf_frontend_params.quantity_field_enabled) {
+				return true;
+			}
+
+			event.preventDefault( );
+			var $this = $(event.currentTarget),
+					rule_id = $($this).data('rule_id'),
+					product_id = $($this).data('product_id'),
+					buy_product_id = $($this).data('buy_product_id'),
+					coupon_id = $($this).data('coupon_id'),
+					quantity = 1,
+					reload = ('yes' !== fgf_frontend_params.ajax_add_to_cart && '1' !== fgf_frontend_params.quantity_field_enabled),
+					quantity_field = $($this).closest('.fgf-gift-product-add-to-cart-actions').find('.fgf-gift-product-qty');
+
+			if (quantity_field.length && quantity_field.val()) {
+				quantity = quantity_field.val();
+			}
+
+			FGF_Frontend.add_gift_product($this, product_id, rule_id, buy_product_id, coupon_id, quantity, reload);
+
+		}, add_gift_product: function ($this, product_id, rule_id, buy_product_id, coupon_id, quantity, reload) {
+			var content = $this.closest('.fgf_gift_products_wrapper');
+
+			FGF_Frontend.block(content);
+
+			var data = ({
+				action: 'fgf_add_gift_product',
+				product_id: product_id,
+				rule_id: rule_id,
+				buy_product_id: buy_product_id,
+				coupon_id: coupon_id,
+				quantity: quantity,
+				fgf_security: fgf_frontend_params.gift_product_nonce,
+			});
+
+			$.post(fgf_frontend_params.ajaxurl, data, function (res) {
+				if (true === res.success) {
+					if (reload) {
+						reloadWindow(1);
+					} else if ('popup' == content.find('#fgf_gift_products_type').val()) {
+						if (res.data.reload) {
+							reloadWindow(1);
+						} else {
+							FGF_Frontend.update_gift_products_content( content.find('#fgf_gift_products_popup_location').val());
+							$(document.body).trigger('fgf-enhanced-carousel');
+						}
+					} else {
+						updateCart(1);
+					}
+				} else {
+					alert(res.data.error);
+				}
+
+				FGF_Frontend.unblock(content);
+			});
+		}, update_gift_products_content: function ( popup_location) {
+			var data = ({
+				action: 'fgf_update_gift_products_content',
+				popup_location:popup_location,
+				fgf_security: fgf_frontend_params.gift_product_nonce,
+			});
+			$.ajax({
+				type: 'POST',
+				url: fgf_frontend_params.ajaxurl,
+				data: data,
+				async: false,
+				dataType: 'html',
+				success: function (response) {
+					var html = $.parseHTML(response);
+					$('.fgf-gift-products-content').replaceWith($('.fgf-gift-products-content', html));
+					$(document).trigger('fgf_create_cart_notice');
+					
+					lightcase.settings.onClose = {
+						foo: function () {
+							window.location.reload();
+						}
+					};
+				}
+			});
+		}, build_add_to_cart_url: function (product_id, rule_id, buy_product_id, coupon_id) {
+			var base = fgf_frontend_params.current_page_url || window.location.href,
+					params = {
+						fgf_gift_product: normalizeGiftParam(product_id),
+						fgf_rule_id: normalizeGiftParam(rule_id),
+						fgf_buy_product_id: normalizeGiftParam(buy_product_id),
+						fgf_coupon_id: normalizeGiftParam(coupon_id)
+					},
+					url, link, key;
+
+			// Build the link at click time so that no incomplete URL is ever published.
+			if (window.URL && window.URLSearchParams) {
+				try {
+					url = new window.URL(base, window.location.href);
+
+					for (key in params) {
+						if (Object.prototype.hasOwnProperty.call(params, key)) {
+							// Drop any stale gift parameter before setting the current one.
+							url.searchParams.delete(key);
+							url.searchParams.set(key, params[key]);
+						}
+					}
+
+					return url.toString();
+				} catch (e) {
+					// Fall back to the legacy template below.
+				}
+			}
+
+			// Fallback for browsers without the URL APIs.
+			link = fgf_frontend_params.add_to_cart_link || base;
+			link = link.replace('__FGF_GIFT_PRODUCT__', encodeURIComponent(params.fgf_gift_product));
+			link = link.replace('__FGF_RULE_ID__', encodeURIComponent(params.fgf_rule_id));
+			link = link.replace('__FGF_BUY_PRODUCT_ID__', encodeURIComponent(params.fgf_buy_product_id));
+			link = link.replace('__FGF_COUPON_ID__', encodeURIComponent(params.fgf_coupon_id));
+
+			return link;
+		}, handle_variation_gift_product: function (event) {
+
+			var $this = $(event.currentTarget),
+					product_id = $($this).val( ),
+					link = $($this).closest('span').find('.fgf-add-manual-gift-product');
+
+			// Create a add to cart link.
+			link.attr('href', FGF_Frontend.build_add_to_cart_url(
+					product_id,
+					$($this).data('rule_id'),
+					$($this).data('buy_product_id'),
+					$($this).data('coupon_id')
+					));
+			link.data('product_id', product_id);
+			link.data('rule_id', $($this).data('rule_id'));
+			link.data('buy_product_id', $($this).data('buy_product_id'));
+			link.data('coupon_id', $($this).data('coupon_id'));
+
+			$($this).closest('.fgf-gift-product-item').find('.fgf-product-image').html($(this).find(':selected').data('image'));
+
+			$(document.body).trigger('fgf_updated_gift_variation_product');
+		}, toggle_dropdown_options: function (event) {
+			event.preventDefault( );
+
+			$('.fgf-dropdown-options-wrapper').toggle();
+
+		}, select_dropdown_option: function (event) {
+			event.preventDefault( );
+			var $this = $(event.currentTarget),
+					content = $this.find('.fgf-dropdown-option');
+
+			$('.fgf-dropdown-option-selected').html(content.html());
+			$('.fgf-dropdown-options-wrapper').toggle();
+
+			var rule_id = $($this).data('rule-id'),
+					buy_product_id = $($this).data('buy-product-id'),
+					coupon_id = $($this).data('coupon-id');
+
+			// Add a gift automatically.
+			if ('2' === fgf_frontend_params.dropdown_add_to_cart_behaviour) {
+				// The eligible gifts popup is a display-only preview, so never add the
+				// gift to the cart when an option is selected there.
+				if ($this.closest('.fgf-eligible-gifts-modal').length) {
+					return;
+				}
+				FGF_Frontend.block($this.closest('.fgf-dropdown-wrapper'));
+				FGF_Frontend.add_gift_product_automatically($this, $($this).val(), rule_id, buy_product_id, coupon_id);
+			} else {
+				$('.fgf-gift-product-selection')
+						.val($($this).val()).attr('data-rule-id', rule_id)
+						.attr('data-buy-product-id', buy_product_id)
+						.attr('data-coupon-id', coupon_id);
+			}
+
+		}, hide_dropdown_option: function (event) {
+			var wrapper = $('.fgf-dropdown-wrapper');
+
+			// if the target of the click isn't the container nor a descendant of the container
+			if (!wrapper.is(event.target) && wrapper.has(event.target).length === 0) {
+				$('.fgf-dropdown-options-wrapper').hide();
+			}
+
+		}, add_manually_gift_product: function (event) {
+			event.preventDefault( );
+			// Return if the automatic add to cart mode is enabled.
+			if ('2' === fgf_frontend_params.dropdown_add_to_cart_behaviour) {
+				return false;
+			}
+
+			var $this = $(event.currentTarget),
+					wrapper = $this.closest('.fgf-gift-product-wrapper'),
+					product_id = wrapper.find('.fgf-gift-product-selection').val( );
+
+			if ('' === product_id || '0' === product_id) {
+				alert(fgf_frontend_params.add_to_cart_alert_message);
+				return false;
+			}
+
+			if ('2' === fgf_frontend_params.dropdown_display_type) {
+				var option_wrapper = wrapper.find('.fgf-gift-product-selection');
+			} else {
+				var option_wrapper = wrapper.find('.fgf-gift-product-selection').find(':selected');
+			}
+
+			var rule_id = option_wrapper.data('rule-id'),
+					buy_product_id = option_wrapper.data('buy-product-id'),
+					coupon_id = option_wrapper.data('coupon-id');
+
+			if ('yes' === fgf_frontend_params.ajax_add_to_cart) {
+				FGF_Frontend.add_gift_product($this, product_id, rule_id, buy_product_id, coupon_id, 1, false);
+			} else {
+				FGF_Frontend.add_gift_product_automatically($this, product_id, rule_id, buy_product_id, coupon_id);
+			}
+
+		}, handle_automatic_gift_product: function (event) {
+			event.preventDefault( );
+			// Return if the automatic add to cart is disbaled. 
+			if ('2' !== fgf_frontend_params.dropdown_add_to_cart_behaviour) {
+				return false;
+			}
+
+			var $this = $(event.currentTarget);
+
+			// The eligible gifts popup is a display-only preview, so never add the
+			// gift to the cart when an option is selected there.
+			if ($($this).closest('.fgf-eligible-gifts-modal').length) {
+				return false;
+			}
+
+			var rule_id = $($this).find(':selected').data('rule-id'),
+					buy_product_id = $($this).find(':selected').data('buy-product-id'),
+					coupon_id = $($this).find(':selected').data('coupon-id');
+
+			FGF_Frontend.add_gift_product_automatically($this, $($this).val(), rule_id, buy_product_id, coupon_id);
+
+		}, add_gift_product_automatically: function ($this, product_id, rule_id, buy_product_id, coupon_id) {
+			// Return if the product ID does not exists. 
+			if ('' === product_id) {
+				return false;
+			}
+
+			if (isBlockCart()) {
+				FGF_Frontend.add_gift_product($this, product_id, rule_id, buy_product_id, coupon_id, 1, false);
+			} else {
+				// Create a add to cart link.
+				var url = FGF_Frontend.build_add_to_cart_url(product_id, rule_id, buy_product_id, coupon_id);
+
+				// Redirect to add the gift product to the cart.
+				window.location.href = url;
+			}
+		}, manual_gift_pagination: function (event) {
+			event.preventDefault( );
+			var $this = $(event.currentTarget),
+					gift_wrapper = $this.closest('#fgf_gift_products_wrapper'),
+					current_page = $this.data('page'),
+					display_type=gift_wrapper.find('#fgf_gift_products_display_type').val(),
+					popup_location=gift_wrapper.find('#fgf_gift_products_popup_location').val(),
+					rule_id=gift_wrapper.find('#fgf_gift_products_rule_id').val();
+
+			if('4' === display_type || 'grid' === display_type){
+				var wrapper = $this.closest('.fgf-gift-products-content'),
+				items_wrapper = wrapper.find('.fgf-gift-products-grid-items');
+			}else{
+				var wrapper = $this.closest('table.fgf_gift_products_table'),
+				items_wrapper = wrapper.find('tbody');
+			}
+
+			FGF_Frontend.block(items_wrapper);
+
+			var data = ({
+				action: 'fgf_gift_products_pagination',
+				page_number: current_page,
+				page_url: fgf_frontend_params.current_page_url,
+				display_type:display_type,
+				popup_location:popup_location,
+				rule_id:rule_id,
+				fgf_security: fgf_frontend_params.gift_products_pagination_nonce,
+			});
+
+			$.post(fgf_frontend_params.ajaxurl, data, function (res) {
+
+				if (true === res.success) {
+					items_wrapper.html(res.data.html);
+					wrapper.find('.fgf_pagination').removeClass('current');
+					wrapper.find('.fgf_pagination_' + current_page).addClass('current');
+					var next_page = current_page;
+					if (current_page > 1) {
+						next_page = current_page - 1;
+					}
+
+					var last_page = wrapper.find('.fgf_last_pagination').data('page');
+					if (current_page < last_page) {
+						last_page = current_page + 1;
+					}
+
+					wrapper.find('.fgf_next_pagination').data('page', last_page);
+					wrapper.find('.fgf_prev_pagination').data('page', next_page);
+
+					$(document.body).trigger('fgf_updated_pagination');
+
+				} else {
+					alert(res.data.error);
+				}
+
+				FGF_Frontend.unblock(items_wrapper);
+			}
+			);
+		},
+		/**
+		 * Prevent the placing the order in the checkout when the remaining gifts are available.
+		 * 
+		 * @since 12.4.0
+		 * @param {object} event 
+		 * @returns bool
+		 */
+		prevent_place_order:function(event){
+			var valid_types=['2','3'];
+			if(!valid_types.includes(fgf_frontend_params.force_checkout_type)){
+			  return true;
+			}
+
+			if(!FGF_Frontend.stopped_place_order || !$('.fgf-popup-force-checkout-gifts').length){
+				return true;
+			} 
+
+			event.preventDefault( );
+			$('.fgf-popup-force-checkout-gifts').click();
+			FGF_Frontend.stopped_place_order=false;
+
+			return false;
+		}, 
+		/**
+		 * May be trigger the place order button once the user skip the gifts.
+		 * 
+		 * @since 12.4.0
+		 */
+		maybe_trigger_place_order:function(){
+			// Trigger exclusively once the forced gifts popup is closed.
+			if(!FGF_Frontend.stopped_place_order){
+				$('#place_order').click();
+			}
+		},  block: function (id) {
+			$(id).block({
+				message: null,
+				overlayCSS: {
+					background: '#fff',
+					opacity: 0.7
+				}
+			});
+		}, unblock: function (id) {
+			$(id).unblock( );
+		}
+	};
+
+	/**
+	 * Normalize a gift URL parameter.
+	 *
+	 * Missing data attributes must not end up in the URL as "undefined". The
+	 * server reads these parameters with "! empty() ? absint() : 0", so zero is
+	 * equivalent to the parameter being absent.
+	 *
+	 * @since 13.8.0
+	 * @returns {number|string}
+	 */
+	function normalizeGiftParam(value) {
+		if (typeof value === 'undefined' || null === value || '' === value) {
+			return 0;
+		}
+
+		return value;
+	}
+
+	/**
+	 * Is block cart/checkout.
+	 *
+	 * @since 11.0.0
+	 * @returns {boolean}
+	 */
+	function isBlockCart() {
+		return fgf_frontend_params.is_block_cart || fgf_frontend_params.is_block_checkout;
+	}
+
+	/**
+	 * Reload the window.
+	 * 
+	 * @since 11.0.0
+	 * @returns {undefined}
+	 */
+	function reloadWindow(action) {
+		if (isBlockCart()) {
+			$(document.body).trigger('fgf_update_cart_block', action);
+			$(document.body).trigger('fgf_close_lightcase');
+		} else {
+			window.location.reload();
+		}
+	}
+
+	/**
+	 * Update the cart after any action done.
+	 * 
+	 * @since 11.0.0
+	 * @returns {undefined}
+	 */
+	function updateCart(action) {
+		if (isBlockCart()) {
+			$(document.body).trigger('fgf_update_cart_block', action);
+		} else {
+			$(document.body).trigger('wc_update_cart');
+			$(document.body).trigger('update_checkout');
+		}
+	}
+
+	FGF_Frontend.init( );
+});

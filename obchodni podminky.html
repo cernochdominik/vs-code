@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+         html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+        .help{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6%;
+            background-color: yellow;
+            display: flex;
+            align-items: center;
+        }
+        .Animace{
+            display: flex;
+            gap: 50px;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: max-content;
+            animation: posun 10s linear infinite;
+        }
+        @keyframes posun {
+            from {
+            transform: translateX(100vw);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+        }
+        .odkazy{
+            background-color: black;
+            display: flex;
+            text-align: center;
+            margin-top: 3%;
+            gap: 10%;
+            justify-content: center;
+        }
+        .odkazy h1 {
+            position: relative;
+            text-decoration: none;
+            color: aqua;
+            display: inline-block;
+        }
+        .odkazy h1::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: aqua;
+            bottom: -5px;
+            left: 0;
+            transition: 0.5s;
+        }
+        .odkazy h1:hover::after {
+            width: 100%;
+        }
+        .seznamadresy{
+            margin-left: 17%;
+            transition: 0.2;
+        }
+        .seznamadresy:has(p:nth-child(-n+3):hover) p:nth-child(-n+3) {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(5):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(6):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .newsletter {
+            width: 600px;
+            margin: 100px auto;
+            margin-left: 65%;
+            margin-top: -10%;
+        }
+
+        .newsletter h2 {
+            font-size: 22px;
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        .email {
+            display: flex;
+            gap: 15px;
+        }
+
+        .email input {
+            width: 400px;
+            height: 55px;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding-left: 15px;
+            font-size: 16px;
+        }
+        .email button {
+            background: #eeb52e;
+            border: none;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 0 25px;
+            cursor: pointer;
+        }
+        .email button:hover {
+            background: #d99c15;
+        }
+        .spike{
+            margin-left: 17%;
+            font-size: 30px;
+            font-family: fantasy;
+            color: orange;
+            text-shadow: 5px 5px 5px black;
+        }
+        .platba{
+            margin-left: 70%;
+            margin-top: -3%;
+        }
+        .cookies{
+            margin-left: 86%;
+            margin-top: -2.5%;
+            transition: 0.2;
+            cursor: pointer;
+        }
+        .cookies:hover{
+            color: aqua;
+            text-decoration: underline;
+        }
+        .animace2 p{
+            transition: 0.1s;
+            cursor: pointer;
+            min-height: 20px;
+        }
+        .animace2 p:hover{
+            text-decoration: underline;
+            color: aqua;
+        }
+        .text p{
+            margin-left: 25%;
+        }
+        .text h2{
+            margin-left: 20%;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="help">
+        <div class="Animace">
+            <span>SPIKE</span>
+            <span>Air Jordan 1Low</span>
+            <span>Air Jordan 1Mid</span>
+            <span>Air Jordan 1High</span>
+            <span>Air Jordan 4</span>
+        </div>
+    </div>
+
+    <div class="odkazy">
+        <h1 onclick="LOW()">Air Jordan 1Low</h1>
+        <h1 onclick="MID()">Air Jordan 1Mid</h1>
+        <h1 onclick="High()">Air Jordan 1High</h1>
+        <h1 onclick="omaba()">Air Jordan 4</h1>
+
+    </div>
+
+    <script>
+        function LOW() {
+            window.location.href = "Jordan.html";
+        }
+    </script>
+
+    <script>
+        function MID() {
+            window.location.href = "MID Jordan.html";
+        }
+    </script>
+
+
+     <script>
+        function High() {
+            window.location.href = "Hight Jordan.html";
+        }
+    </script>
+
+    <script>
+       function omaba() {
+            window.location.href = "Air Jordan 4.html";
+        }
+    </script>
+
+    <h1 style="margin-left: 20%;">Podmínky služby</h1>
+
+    <h2 style="margin-left: 20%;">Potenciálně překvapivá ustanovení v obchodních podmínkách</h2>
+
+    <div class="text">
+            <p>3. e. – bod o zvláštním režimu DPH</p>
+            <p>8. b. - o zkrácené lhůtě, ve které je možné uplatnit práva z vadného plnění</p>
+            <p>8. c. – o omezené možnosti výměny zboží za nové z důvodu jeho jedinečnosti</p>
+            <p> 8. n. - o nutnosti vrácení zboží a uzavření nové smlouvy při výměně, bez možnosti započtení nároků</p>
+    
+
+        <p>V souladu s § 1753 občanského zákoníku upozorňujeme, že následující ustanovení obchodních podmínek mohou být</p>
+        <p>považována za překvapivá:</p>
+
+
+        <h2 style="margin-left: 20%;">Základní ustanovení</h2>
+        <p>Tyto všeobecné obchodní podmínky (dále jen „obchodní podmínky“) jsou vydané dle § 1751 a násl. zákona č. 89/2012</p>
+        <p>Sb., občanský zákoník (dále jen „občanský zákoník“)</p>
+        <p>Spike Holding s.r.o., IČ: 23040700, se sídlem: Nebušická 940, Nebušice, 164 00 Praha, vedená u Městského soudu v</p>
+        <p>Praze, oddíl C, vložka 369005, spisová značka: C 369005/MSPH, kontaktní údaje: e-mail: info@spikeprague.cz, telefon:</p>
+        <p>+420 604 874 455, web: www.spikeprague.cz (dále jen „prodávající“)</p>
+        <p>Tyto obchodní podmínky upravují vzájemná práva a povinnosti prodávajícího a fyzické osoby, která uzavírá kupní smlouvu</p>
+        <p>mimo svoji podnikatelskou činnost jako spotřebitel, nebo v rámci své podnikatelské činnosti (dále jen: „kupující“)</p>
+        <p>prostřednictvím webového rozhraní umístěného na webové stránce dostupné na internetové adrese: www.spikeprague.cz</p>
+        <p>. (dále je „internetový obchod“).</p>
+        <p>Ustanovení obchodních podmínek jsou nedílnou součástí kupní smlouvy. Odchylná ujednání v kupní smlouvě mají</p>
+        <p>přednost před ustanoveními těchto obchodních podmínek.</p>
+        <p>Tyto obchodní podmínky a kupní smlouva se uzavírají v českém jazyce.</p>
+
+        <h2 style="margin-left: 20%;">Informace o zboží a cenách</h2>
+        <p>Informace o zboží, včetně uvedení cen jednotlivého zboží a jeho hlavních vlastností jsou uvedeny u jednotlivého zboží v</p>
+        <p>katalogu internetového obchodu. Ceny zboží jsou uvedeny včetně daně z přidané hodnoty, všech souvisejících poplatků a</p>
+        <p>nákladů za vrácení zboží, jestliže toto zboží ze své podstaty nemůže být vráceno obvyklou poštovní cestou. Ceny zboží</p>
+        <p>zůstávají v platnosti po dobu, po kterou jsou zobrazovány v internetovém obchodě. Toto ustanovení nevylučuje sjednání</p>
+        <p>kupní smlouvy za individuálně sjednaných podmínek.</p>
+
+        <br>
+
+        <p>Veškerá prezentace zboží umístěná v katalogu internetového obchodu je informativního charakteru a prodávající není</p>
+        <p>povinen uzavřít kupní smlouvu ohledně tohoto zboží (ustanovení § 1732 odst. 2 občanského zákoníku se nepoužije).</p>
+        <br>
+
+        <p>V internetovém obchodě jsou zveřejněny informace o nákladech spojených s balením a dodáním zboží. Informace o</p>
+        <p>nákladech spojených s balením a dodáním zboží uvedené v internetovém obchodě platí pouze v případech, kdy je zboží</p>
+        <p>doručováno v rámci území České republiky a Slovenské republiky.</p>
+
+        <br>
+
+        <p>Případné slevy z kupní ceny zboží nelze navzájem kombinovat, nedohodne-li se prodávající s kupujícím jinak.</p>
+
+        <br>
+
+        <p>Prodávající upozorňuje kupující, že zboží, které je nabízeno v rámci internetového obchodu, je zbožím sběratelským či</p>
+        <p>použitým. (dále jen „zboží“) Dle zákona o dani z přidané hodnoty se u zboží uplatní tzv. zvláštní režim, kdy základem daně</p>
+        <p>z přidané hodnoty je pouze přirážka (marže), snížená o daň z této přirážky. U takového zboží je v souladu s § 2168 lhůta</p>
+        <p>pro uplatnění práva z vadného plnění zkrácena na 12 měsíců. Pokud by se jednalo o zboží nové, bude o této skutečnosti</p>
+        <p>kupující informován. V internetovém obchodě je toto zboží označeno tak, že za cenou zboží je uvedeno „vč. 21 % DPH“.</p>
+        <p>Lhůta dvanácti měsíců, uvedená v bodě 8. b., se u takového zboží prodlouží na dvacet čtyři měsíců.</p>
+        
+        <br>
+
+        <h1 style="margin-left: 20%;">Objednávka a uzavření kupní smlouvy</h1>
+
+        <br>
+
+        <p>prostřednictvím svého zákaznického účtu, provedl-li předchozí registraci v internetovém obchodě,</p>
+
+        <br>
+
+        <p>vyplněním objednávkového formuláře bez registrace.</p>
+
+        <br>
+
+        <p>Náklady vzniklé kupujícímu při použití komunikačních prostředků na dálku v souvislosti s uzavřením kupní smlouvy</p>
+        <p>(náklady na internetové připojení, náklady na telefonní hovory), hradí kupující sám. Tyto náklady se neliší od základní</p>
+        <p>sazby.</p>
+
+        <br>
+
+        <p>Kupující provádí objednávku zboží těmito způsoby:</p>
+
+        <br>
+
+        <p>Před odesláním objednávky je kupujícímu umožněno kontrolovat a měnit údaje, které do objednávky vložil. Objednávku</p>
+        <p>odešle kupující prodávajícímu kliknutím na tlačítko odeslat objednávku. Údaje uvedené v objednávce jsou prodávajícím</p>
+        <p>považovány za správné. Podmínkou platnosti objednávky je vyplnění všech povinných údajů v objednávkovém formuláři a</p>
+        <p>potvrzení kupujícího o tom, že se seznámil s těmito obchodními podmínkami.</p>
+
+        <br>
+
+        <p>Neprodleně po obdržení objednávky zašle prodávající kupujícímu potvrzení o obdržení objednávky na emailovou adresu,</p>
+        <p>kterou kupující při objednání zadal. Toto potvrzení se považuje se za uzavření smlouvy. Kupní smlouva je uzavřena</p>
+        <p>potvrzením objednávky prodávajícím na emailovou adresu kupujícího.</p>
+
+        <br>
+
+        <p>V případě, že některý z požadavků uvedených v objednávce nemůže prodávající splnit, zašle kupujícímu na jeho emailovou</p>
+        <p>adresu pozměněnou nabídku. Pozměněná nabídka se považuje za nový návrh kupní smlouvy a kupní smlouva je v</p>
+        <p>takovém případě uzavřena potvrzením kupujícího o přijetí této nabídky prodávajícímu na jeho emailovou adresu uvedenu v</p>
+        <p>těchto obchodních podmínkách.</p>
+
+        <br>
+
+        <p>Všechny objednávky přijaté prodávajícím jsou závazné. Kupující může zrušit objednávku, dokud není kupujícímu doručeno</p>
+        <p>oznámení o přijetí objednávky prodávajícím. Kupující může zrušit objednávku telefonicky na telefonní číslo nebo email</p>
+        <p>prodávajícího uvedený v těchto obchodních podmínkách.</p>
+
+        <br>
+
+        <p>V případě, že došlo ke zjevné technické chybě na straně prodávajícího při uvedení ceny zboží v internetovém obchodě,</p>
+        <p>nebo v průběhu objednávání, není prodávající povinen dodat kupujícímu zboží za tuto zcela zjevně chybnou cenu ani v</p>
+        <p>případě, že kupujícímu bylo zasláno automatické potvrzení o obdržení objednávky podle těchto obchodních podmínek.</p>
+        <p>Prodávající informuje kupujícího o chybě bez zbytečného odkladu a zašle kupujícímu na jeho emailovou adresu</p>
+        <p>pozměněnou nabídku. Pozměněná nabídka se považuje za nový návrh kupní smlouvy a kupní smlouva je v takovém</p>
+        <p>případě uzavřena potvrzením o přijetí kupujícím na emailovou adresu prodávajícího.</p>
+
+        <br>
+
+        <h1 style="margin-left: 20%;">Zákaznický účet</h1>
+
+        <br>
+
+        <p>Na základě registrace kupujícího provedené v internetovém obchodě může kupující přistupovat do svého zákaznického</p>
+        <p>účtu. Ze svého zákaznického účtu může kupující provádět objednávání zboží. Kupující může objednávat zboží také bez</p>
+        <p>registrace.</p>
+
+        <br>
+
+        <p>Při registraci do zákaznického účtu a při objednávání zboží je kupující povinen uvádět správně a pravdivě všechny údaje.</p>
+        <p>Údaje uvedené v uživatelském účtu je kupující při jakékoliv jejich změně povinen aktualizovat. Údaje uvedené kupujícím v</p>
+        <p>zákaznickém účtu a při objednávání zboží jsou prodávajícím považovány za správné.</p>
+
+        <br>
+
+        <p>Přístup k zákaznickému účtu je zabezpečen uživatelským jménem a heslem. Kupující je povinen zachovávat mlčenlivost,</p>
+        <p>ohledně informací nezbytných k přístupu do jeho zákaznického účtu. Prodávající nenese odpovědnost za případné</p>
+        <p>zneužití zákaznického účtu třetími osobami.</p>
+
+        <br>
+
+        <p>Kupující není oprávněn umožnit využívání zákaznického účtu třetím osobám.</p>
+
+        <br>
+
+        <p>Prodávající může zrušit uživatelský účet, a to zejména v případě, když kupující svůj uživatelský účet déle nevyužívá, či v</p>
+        <p>případě, kdy kupující poruší své povinnosti z kupní smlouvy nebo těchto obchodních podmínek.</p>
+
+        <br>
+
+        <p>Kupující bere na vědomí, že uživatelský účet nemusí být dostupný nepřetržitě, a to zejména s ohledem na nutnou údržbu</p>
+        <p>hardwarového a softwarového vybavení prodávajícího, popř. nutnou údržbu hardwarového a softwarového vybavení</p>
+        <p>třetích osob.</p>
+
+        <br>
+
+        <h2>Platební podmínky a dodání zboží</h2>
+
+        <br>
+
+        <p>bezhotovostně převodem na bankovní účet prodávajícího č. 2803157449,</p>
+        <p>Cenu zboží a případné náklady spojené s dodáním zboží dle kupní smlouvy může kupující uhradit následujícími způsoby:</p>
+        <p>vedený u FIO</p>
+
+        <br>
+
+        <h2 style="margin-left: 20%;">bezhotovostně platební kartou,</h2>
+        <br>
+        <br>
+
+        <h2 style="margin-left: 20%;">v hotovosti nebo platební kartou při osobním odběru v provozovně,</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Společně s kupní cenou je kupující povinen uhradit prodávajícímu náklady spojené s balením a dodáním</h2>
+        <h2 style="margin-left: 20%;">zboží ve smluvené výši. Není-li dále uvedeno výslovně jinak, rozumí se dále kupní cenou i náklady</h2>
+        <h2 style="margin-left: 20%;">spojené s dodáním zboží.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">V případě platby v hotovosti je kupní cena splatná při převzetí zboží. V případě bezhotovostní platby je</h2>
+        <h2 style="margin-left: 20%;">kupní cena splatná do 14 dnů od uzavření kupní smlouvy.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">V případě platby prostřednictvím platební brány postupuje kupující podle pokynů příslušného</h2>
+        <h2 style="margin-left: 20%;">poskytovatele elektronických plateb.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">V případě bezhotovostní platby je závazek kupujícího uhradit kupní cenu splněn okamžikem připsání</h2>
+        <h2 style="margin-left: 20%;">příslušné částky na bankovní účet prodávajícího.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Prodávající nepožaduje od kupujícího předem žádnou zálohu či jinou obdobnou platbu. Úhrada kupní</h2>
+        <h2 style="margin-left: 20%;">ceny před odesláním zboží není zálohou.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Zboží je kupujícímu dodáno:</h2>
+        <br>
+        <p>na adresu určenou kupujícím objednávce</p>
+        <br>
+        <p>prostřednictvím výdejny zásilek na adresu výdejny, kterou kupující určil,</p>
+        <br>
+        <p>osobním odběrem v provozovně prodávajícího</p>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Volba způsobu dodání se provádí během objednávání zboží.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Náklady na dodání zboží v závislosti na způsobu odeslání a převzetí zboží jsou uvedeny v objednávce</h2>
+        <h2 style="margin-left: 20%;">kupujícího a v potvrzení objednávky prodávajícím. V případě, že je způsob dopravy smluven na základě</h2>
+        <h2 style="margin-left: 20%;">zvláštního požadavku kupujícího, nese kupující riziko a případné dodatečné náklady spojené s tímto</h2>
+        <h2 style="margin-left: 20%;">způsobem dopravy.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Je-li prodávající podle kupní smlouvy povinen dodat zboží na místo určené kupujícím v objednávce, je</h2>
+        <h2 style="margin-left: 20%;">kupující povinen převzít zboží při dodání. V případě, že je z důvodů na straně kupujícího nutno zboží</h2>
+        <h2 style="margin-left: 20%;">doručovat opakovaně nebo jiným způsobem, než bylo uvedeno v objednávce, je kupující povinen uhradit</h2>
+        <h2 style="margin-left: 20%;">náklady spojené s opakovaným doručováním zboží, resp. náklady spojené s jiným způsobem doručení.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Je-li prodávající podle kupní smlouvy povinen dodat zboží na místo určené kupujícím v objednávce, je</h2>
+        <h2 style="margin-left: 20%;">kupující povinen převzít zboží při dodání. V případě, že je z důvodů na straně kupujícího nutno zboží</h2>
+        <h2 style="margin-left: 20%;">doručovat opakovaně nebo jiným způsobem, než bylo uvedeno v objednávce, je kupující povinen uhradit</h2>
+        <h2 style="margin-left: 20%;">náklady spojené s opakovaným doručováním zboží, resp. náklady spojené s jiným způsobem doručení.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Kupující je povinen při převzetí zboží provést náležitou kontrolu přepravního obalu. V případě jeho</h2>
+        <h2 style="margin-left: 20%;">poškození je kupující povinen tuto skutečnost neprodleně oznámit přepravci a má právo zboží nepřevzít.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Prodávající vystaví kupujícímu daňový doklad – fakturu. Daňový doklad je odeslán na emailovou adresu</h2>
+        <h2 style="margin-left: 20%;">kupujícího.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Kupující nabývá vlastnické právo ke zboží zaplacením celé kupní ceny za zboží, včetně nákladů na</h2>
+        <h2 style="margin-left: 20%;">dodání, nejdříve však převzetím zboží. Odpovědnost za nahodilou zkázu, poškození či ztrátu zboží</h2>
+        <h2 style="margin-left: 20%;">přechází na kupujícího okamžikem převzetí zboží nebo okamžikem, kdy měl kupující povinnost zboží</h2>
+        <h2 style="margin-left: 20%;">převzít, ale v rozporu s kupní smlouvou tak neučinil.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Kupující nabývá vlastnické právo ke zboží zaplacením celé kupní ceny za zboží, včetně nákladů na</h2>
+        <h2 style="margin-left: 20%;">dodání, nejdříve však převzetím zboží. Odpovědnost za nahodilou zkázu, poškození či ztrátu zboží</h2>
+        <h2 style="margin-left: 20%;" >přechází na kupujícího okamžikem převzetí zboží nebo okamžikem, kdy měl kupující povinnost zboží</h2>
+        <h2 style="margin-left: 20%;">převzít, ale v rozporu s kupní smlouvou tak neučinil.</h2>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Odstoupení od smlouvy</h2>
+        <br>
+        <p>ode dne převzetí zboží,</p>
+        <p>ode dne převzetí poslední dodávky zboží, je-li předmětem smlouvy několik druhů zboží nebo dodání několika částí,</p>
+        <p>ode dne převzetí první dodávky zboží, je-li předmětem smlouvy pravidelná opakovaná dodávka zboží.</p>
+        <p>poskytování služeb, jestliže byly splněny s jeho předchozím výslovným souhlasem před uplynutím lhůty pro odstoupení od</p>
+        <p>smlouvy a prodávající před uzavřením smlouvy sdělil kupujícímu, že v takovém případě nemá právo na odstoupení od</p>
+        <p>smlouvy,</p>
+        <br>
+        <p>o dodávce zboží nebo služby, jejichž cena závisí na výchylkách finančního trhu nezávisle na vůli prodávajícího a k němuž</p>
+        <p>může dojít během lhůty pro odstoupení od smlouvy,</p>
+        <br>
+        <p>o dodávce zboží, které bylo upraveno podle přání kupujícího nebo pro jeho osobu.</p>
+        <br>
+        <p>v dalších případech uvedených v § 1837 občanského zákoníku.</p>
+        <br>
+        <p>Kupující, který uzavřel kupní smlouvu mimo svoji podnikatelskou činnost jako spotřebitel, má právo od kupní smlouvy</p>
+        <p>odstoupit.</p>
+        <br>
+        <p>Lhůta pro odstoupení od smlouvy činí 14 dnů:</p>
+        <br>
+        <p>Kupující nemůže mimo jiné odstoupit od kupní smlouvy:</p>
+        <br>
+        <p>Pro dodržení lhůty pro odstoupení od smlouvy musí kupující odeslat prohlášení o odstoupení ve lhůtě pro odstoupení od</p>
+        <p>smlouvy.</p>
+        <br>
+        <p>Odstoupení od kupní smlouvy zašle kupující na emailovou nebo doručovací adresu prodávajícího uvedenou v těchto</p>
+        <p>obchodních podmínkách. Prodávající potvrdí kupujícímu bezodkladně přijetí formuláře.</p>
+        <br>
+        <p>Kupující, který odstoupil od smlouvy, je povinen vrátit prodávajícímu zboží do 14 dnů od odstoupení od smlouvy</p>
+        <p>prodávajícímu. Kupující nese náklady spojené s navrácením zboží prodávajícímu, a to i v tom případě, kdy zboží nemůže</p>
+        <p>být vráceno pro svou povahu obvyklou poštovní cestou.</p>
+        <br>
+        <p>Odstoupí-li kupující od smlouvy, vrátí mu prodávající bezodkladně, nejpozději však do 14 dnů od odstoupení od smlouvy,</p>
+        <p>všechny peněžní prostředky včetně nákladů na dodání, které od něho přijal, a to stejným způsobem. Prodávající vrátí</p>
+        <p>kupujícímu přijaté peněžní prostředky jiným způsobem jen tehdy, pokud s tím kupující souhlasí a pokud mu tím</p>
+        <p>nevzniknou další náklady.</p>
+        <br>
+        <p>Jestliže kupující zvolil jiný než nejlevnější způsob dodání zboží, který prodávající nabízí, vrátí prodávající kupujícímu</p>
+        <p>náklady na dodání zboží ve výši odpovídající nejlevnějšímu nabízenému způsobu dodání zboží.</p>
+        <br>
+        <p>Odstoupí-li kupující od kupní smlouvy, není prodávající povinen vrátit přijaté peněžní prostředky kupujícímu dříve, než mu</p>
+        <p>kupující zboží předá nebo prokáže, že zboží prodávajícímu odeslal.</p>
+        <br>
+        <p>Zboží musí vrátit kupující prodávajícímu nepoškozené, neopotřebené a neznečištěné. zásadně v původním obalu –</p>
+        <p>zejména s ohledem na jedinečnost zboží a jeho charakter limitovanosti. Balení musí obsahovat veškeré součásti</p>
+        <p>produktu. Nárok na náhradu škody vzniklé na zboží je prodávající oprávněn jednostranně započíst proti nároku kupujícího</p>
+        <p>na vrácení kupní ceny.</p>
+        <br>
+        <p>Prodávající je oprávněn odstoupit od kupní smlouvy z důvodu vyprodání zásob, nedostupnosti zboží, anebo když výrobce,</p>
+        <p>dovozce anebo dodavatel zboží přerušil výrobu nebo dovoz zboží. Prodávající bezodkladně informuje kupujícího</p>
+        <p>prostřednictví emailové adresy uvedené v objednávce a vrátí ve lhůtě 14 dnů od oznámení o odstoupení od kupní smlouvy</p>
+        <p>všechny peněžní prostředky včetně nákladů na dodání, které od něho na základě smlouvy přijal, a to stejným způsobem,</p>
+        <p>popřípadě způsobem určeným kupujícím.</p>
+        <br>
+        <br>
+        <h2 style="margin-left: 20%;">Práva z vadného plnění</h2>
+        <br>
+        <p>má zboží vlastnosti, které si strany ujednaly, a chybí-li ujednání, má takové vlastnosti, které prodávající nebo výrobce</p>
+        <p>popsal nebo které kupující očekával s ohledem na povahu zboží a na základě reklamy jimi prováděné,</p>
+        <br>
+        <p>se zboží hodí k účelu, který pro jeho použití prodávající uvádí nebo ke kterému se zboží tohoto druhu obvykle používá,</p>
+        <br>
+        <p>zboží odpovídá jakostí nebo provedením smluvenému vzorku nebo předloze, byla-li jakost nebo provedení určeno podle</p>
+        <p>smluveného vzorku nebo předlohy,</p>
+        <br>
+        <p>je zboží v odpovídajícím množství, míře nebo hmotnosti,</p>
+        <br>
+        <p>zboží vyhovuje požadavkům právních předpisů.</p>
+        <br>
+        <p>výměnu za nové zboží, která však není s ohledem na jedinečný charakter zboží ve většině případů možná,</p>
+        <br>
+        <p>opravu zboží,</p>
+        <br>
+        <p>přiměřenou slevu z kupní ceny,</p>
+        <br>
+        <p>odstoupit od smlouvy.</p>
+        <br>
+        <p>pokud má zboží podstatnou vadu,</p>
+        <br>
+        <p>pokud nemůže věc řádně užívat pro opakovaný výskyt vady nebo vad po opravě,</p>
+        <br>
+        <p>při větším počtu vad zboží.</p>
+        <br>
+        <p>Prodávající odpovídá kupujícímu, že zboží při převzetí nemá vady. Zásadně prodávající odpovídá kupujícímu, že v době,</p>
+        <p>kdy kupující zboží převzal:</p>
+        <br>
+        <p>Projeví-li se vada v průběhu dvanácti měsíců od převzetí zboží kupujícím, má se za to, že zboží bylo vadné již při převzetí.</p>
+        <p>Kupující je oprávněn uplatnit právo z vady, která se vyskytne u zboží v době dvanácti měsíců od převzetí. Toto ustanovení</p>
+        <p>se nepoužije u zboží prodávaného za nižší cenu na vadu, pro kterou byla nižší cena ujednána, na opotřebení zboží</p>
+        <p>způsobené jeho obvyklým užíváním, u použitého zboží na vadu odpovídající míře používání nebo opotřebení, kterou zboží</p>
+        <p>mělo při převzetí kupujícím, nebo vyplývá-li to z povahy zboží.</p>
+        <br>
+        <p>V případě výskytu vady může kupující prodávajícímu předložit reklamaci a požadovat, bude-li to s ohledem na povahu</p>
+        <p>zboží možné:</p>
+        <br>
+        <p>Kupující má právo odstoupit od smlouvy:</p>
+        <br>
+        <p>Prodávající je povinen přijmout reklamaci v kterékoli provozovně, v níž je přijetí reklamace možné, případně i v sídle nebo</p>
+        <p>místě podnikání. Prodávající je povinen kupujícímu vydat písemné potvrzení o tom, kdy kupující právo uplatnil, co je</p>
+        <p>obsahem reklamace a jaký způsob vyřízení reklamace kupující požaduje, jakož i potvrzení o datu a způsobu vyřízení</p>
+        <p>reklamace, včetně potvrzení o provedení opravy a době jejího trvání, případně písemné odůvodnění zamítnutí reklamace.</p>
+        <br>
+        <p>Kupující nemůže reklamovat zlevněné zboží z důvodu, pro který je dané zboží zlevněno.</p>
+        <br>
+        <p>Pokud prodávající prokáže, že kupující před převzetím o vadě zboží věděl nebo ji sám způsobil, není prodávající povinen</p>
+        <p>nároku kupujícího vyhovět.</p>
+        <br>
+        <p>Není-li oprava nebo výměna zboží možná, na základě odstoupení od smlouvy může kupující požadovat vrácení kupní ceny</p>
+        <p>v plné výši.</p>
+        <br>
+        <p>Prodávající nebo jím pověřený pracovník rozhodne o reklamaci ihned, ve složitých případech do tří pracovních dnů. Do</p>
+        <p>této lhůty se nezapočítává doba přiměřená podle druhu výrobku či služby potřebná k odbornému posouzení vady.</p>
+        <p>Reklamace včetně odstranění vady musí být vyřízena bezodkladně, nejpozději do 30 dnů ode dne uplatnění reklamace,</p>
+        <p>pokud se prodávající s kupujícím nedohodne na delší lhůtě. Marné uplynutí této lhůty se považuje za podstatné porušení</p>
+        <p>smlouvy a kupující má právo od kupní smlouvy odstoupit. Za okamžik uplatnění reklamace se považuje okamžik, kdy</p>
+        <p>dojde projev vůle kupujícího (uplatnění práva z vadného plnění) prodávajícímu.</p>
+        <br>
+        <p>Prodávající písemně informuje kupujícího o výsledku reklamace.</p>
+        <br>
+        <p>V případě oprávněné reklamace má kupující právo na náhradu účelně vynaložených nákladů vzniklých v souvislosti s</p>
+        <p>uplatněním reklamace. Toto právo může kupující u prodávajícího uplatnit ve lhůtě do jednoho měsíce po uplynutí záruční</p>
+        <p>doby, v opačném případě ho soud nemusí přiznat.</p>
+        <br>
+        <p>Volbu způsobu reklamace má kupující.</p>
+        <br>
+        <p>Práva a povinnosti smluvních stran ohledně práv z vadného plnění se řídí § 1914 až 1925, § 2099 až 2117 a § 2161 až</p>
+        <p>2174 občanského zákoníku a zákonem č. 634/1992 Sb., o ochraně spotřebitele.</p>
+        <br>
+        <p>Pokud má kupující zájem zakoupit jiné zboží u prodávajícího, není možné při vrácení zboží převést cenu zboží na kredit a</p>
+        <p>vyzvednout nové zboží, nebo zboží vyměnit za jiné zboží s doplatkem kterékoliv ze stran, ale je třeba, mj. i s ohledem na</p>
+        <p>povahu zboží, odstoupit v souladu s právní úpravou od smlouvy a poté případně uzavřít smlouvu novou.</p>
+        <br>
+        <br>
+        <h2>Doručování</h2>
+        <br>
+        <p>Smluvní strany si mohou veškerou písemnou korespondenci vzájemně doručovat prostřednictvím elektronické pošty.</p>
+        <br>
+        <p>Kupující doručuje prodávajícímu korespondenci na emailovou adresu uvedenou v těchto obchodních podmínkách.</p>
+        <p>Prodávající doručuje kupujícímu korespondenci na emailovou adresu uvedenou v jeho zákaznickém účtu nebo v</p>
+        <p>objednávce.</p>
+        <br>
+        <br>
+        <h2>Osobní údaje</h2>
+        <br>
+        <p>Všechny informace, které při naší spolupráci uvedete, jsou důvěrné a budeme s nimi tak zacházet. Pokud nám k tomu</p>
+        <p>nedáte písemné svolení, údaje o vás nebudeme jiným způsobem než za účelem plnění ze smlouvy používat, vyjma</p>
+        <p>emailové adresy, na kterou vám mohou být zasílána obchodní sdělení, neboť tento postup umožňuje zákon, pokud jej</p>
+        <p>neodmítnete. Tato sdělení se mohou týkat pouze obdobného nebo souvisejícího zboží a lze je kdykoliv jednoduchým</p>
+        <p>způsobem (zasláním dopisu, emailu nebo proklikem na odkaz v obchodním sdělení) odhlásit. Emailová adresa bude za</p>
+        <p>tímto účelem uchovávána po dobu 3 let od uzavření poslední smlouvy mezi smluvními stranami.</p>
+        <br>
+        <p>Podrobnější informace o ochraně osobních údajů naleznete v Zásadách ochrany osobních údajů ZDE</p>
+        <br>
+        <br>
+        <h2>Mimosoudní řešení sporů</h2>
+        <br>
+        <p>K mimosoudnímu řešení spotřebitelských sporů z kupní smlouvy je příslušná Česká obchodní inspekce, se sídlem</p>
+        <p>Štěpánská 567/15, 120 00 Praha 2, IČ: 000 20 869, internetová adresa: https://adr.coi.cz/cs. Platformu pro řešení sporů</p>
+        <p>on-line nacházející se na internetové adrese http://ec.europa.eu/consumers/odr je možné využít při řešení sporů mezi</p>
+        <p>prodávajícím a kupujícím z kupní smlouvy.</p>
+        <br>
+        <p>Evropské spotřebitelské centrum Česká republika, se sídlem Štěpánská 567/15, 120 00 Praha 2, internetová adresa:</p>
+        <p>http://www.evropskyspotrebitel.cz je kontaktním místem podle Nařízení Evropského parlamentu a Rady (EU) č. 524/2013</p>
+        <p>ze dne 21. května 2013 o řešení spotřebitelských sporů on-line a o změně nařízení (ES) č. 2006/2004 a směrnice</p>
+        <p>2009/22/ES (nařízení o řešení spotřebitelských sporů on-line).</p>
+        <br>
+        <p>Prodávající je oprávněn k prodeji zboží na základě živnostenského oprávnění. Živnostenskou kontrolu provádí v rámci své</p>
+        <p>působnosti příslušný živnostenský úřad. Česká obchodní inspekce vykonává ve vymezeném rozsahu mimo jiné dozor nad</p>
+        <p>dodržováním zákona č. 634/1992 Sb., o ochraně spotřebitele.</p>
+        <br>
+        <br>
+        <h2>Závěrečná ustanovení</h2>
+        <br>
+        <p>Veškerá ujednání mezi prodávajícím a kupujícím se právním řádem České republiky. Pokud vztah založený kupní</p>
+        <p>smlouvou obsahuje mezinárodní prvek, pak strany sjednávají, že vztah se řídí právem České republiky. Tímto nejsou</p>
+        <p>dotčena práva spotřebitele vyplývající z obecně závazných právních předpisů.</p>
+        <br>
+        <p>Prodávající není ve vztahu ke kupujícímu vázán žádnými kodexy chování ve smyslu ustanovení § 1826 odst. 1 písm. e</p>
+        <p>občanského zákoníku.</p>
+        <br>
+        <p>Všechna práva k webovým stránkám prodávajícího, zejména autorská práva k obsahu, včetně rozvržení stránky, fotek,</p>
+        <p>filmů, grafik, ochranných známek, loga a dalšího obsahu a prvků, náleží prodávajícímu. Je zakázáno kopírovat, upravovat</p>
+        <p>nebo jinak používat webové stránky nebo jejich část bez souhlasu prodávajícího.</p>
+        <br>
+        <p>Prodávající nenese odpovědnost za chyby vzniklé v důsledku zásahů třetích osob do internetového obchodu nebo v</p>
+        <p>důsledku jeho užití v rozporu s jeho určením. Kupující nesmí při využívání internetového obchodu používat postupy, které</p>
+        <p>by mohly mít negativní vliv na jeho provoz a nesmí vykonávat žádnou činnost, která by mohla jemu nebo třetím osobám</p>
+        <p>umožnit neoprávněně zasahovat či neoprávněně užít programové vybavení nebo další součásti tvořící internetový obchod</p>
+        <p>a užívat internetový obchod nebo jeho části či softwarové vybavení takovým způsobem, který by byl v rozporu s jeho</p>
+        <p>určením či účelem.</p>
+        <br>
+        <p>Kupující tímto přebírá na sebe nebezpečí změny okolností ve smyslu § 1765 odst. 2 občanského zákoníku.</p>
+        <br>
+        <p>Kupní smlouva včetně obchodních podmínek je archivována prodávajícím v elektronické podobě a není přístupná.</p>
+        <br>
+        <p>Znění obchodních podmínek může prodávající měnit či doplňovat. Tímto ustanovením nejsou dotčena práva a povinnosti</p>
+        <p>vzniklá po dobu účinnosti předchozího znění obchodních podmínek.</p>
+        <br>
+        <br>
+        <p>Tyto obchodní podmínky nabývají účinnosti dnem 14.03.2025. </p>
+
+    </div>
+        <hr>
+
+    <h1 style="margin-left: 17%;">Adresa</h1>
+
+    <div class="seznamadresy">
+        <p onclick="map()">Havelská 522/6</p>
+        <p onclick="map()">Praha 1 - Staré Město,</p>
+        <p onclick="map()">110 00</p>
+        <p>PO-NE | 11:00-20:00</p>
+        <p>+420 604 874 455</p>
+        <p>zakaznik@spikeprague.cz</p>
+            <div style="gap: 1%; display: flex;">
+                <img src="Instagram_logo_2022.svg" width="30">
+                <img src="discord.png" width="30">
+                <img src="pos.jpg" width="30">
+                <img src="fb.png" width="30">
+                <img src="tiktok-icon2.png" width="30">
+                <img src="Youtube_logo.png" width="40">
+            </div>
+    </div>
+
+    <script>
+         function map() {
+            window.location.href = "mapa.html";
+        }
+    </script>
+
+    <h1 style="margin-left: 47%; margin-top: -18.5%;">Informace</h1>
+
+    <div style="margin-left: 47%;" class="animace2">
+        <p onclick="podminky()">Obchodní podmínky</p>
+        <p onclick="pod()">Podmínky ochrany osobních údajů</p>
+        <p onclick="formular()">kontaktní formulář</p>
+        <p onclick="reklamace()">Reklamace a vrácení zboží</p>
+        <p onclick="H()">HOME</p>
+        <p></p>
+    </div>
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+
+    <script>
+        function formular() {
+            window.location.href = "kontaktni formular.html";
+        }
+    </script>
+
+    <script>
+        function reklamace() {
+            window.location.href = "reklamace.html";
+        }
+    </script>
+
+    <script>
+        function podminky() {
+            window.location.href = "obchodni podminky.html";
+        }
+    </script>
+
+    <script>
+        function pod() {
+            window.location.href = "obchodnipodminky.html";
+        }
+    </script>
+
+    
+
+
+    <div class="newsletter">
+        <h2>NEWSLETTER</h2>
+
+        <div class="email">
+            <input type="email" placeholder="Váš e-mail">
+            <button>ODEBÍRAT</button>
+        </div>
+    </div>
+
+    <hr>
+
+    
+        <p class="spike"><em>SPIKE</em></p> 
+
+        <p style="margin-top: -3.6%; margin-left: 24%;">© Spike Prague. Všechna práva vyhrazena.</p>
+  
+    <div class="platba">
+        <img src="visa.png" width="50">
+        <img src="mas.svg" width="50">
+        <img src="pay.png" width="50">
+        <img src="dobírka.jpg" width="50">
+    </div>
+
+    <p class="cookies">Nastavení cookies</p>
+
+
+
+</body>
+</html>

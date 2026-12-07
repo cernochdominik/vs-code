@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover {
+            cursor: pointer;
+        }
+        .botky div:hover h2 {
+            color: aqua;
+        }
+        .botky div:hover .cena {
+            color: black;
+        }
+        .botky .cena {
+            font-size: 24px;
+        }
+        .cisla {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .cisla a {
+            text-decoration: none;
+            color: black;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .cisla a.aktivni {
+            background-color:rgb(221, 211, 211);
+            color: white;
+        }
+        .cisla a:hover {
+            color: aqua;
+            background-color: gray;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="botky">
+        <div>
+            <img src="resa.webp" width="250">
+            <h2>Jordan 1 Low Medium Soft Pink</h2>
+            <h2>White (GS)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="dus.webp" width="250">
+            <h2>Jordan 1 Low Court Purple White</h2>
+            <h2>Dusty Amethyst (GS)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="tr.webp" width="240">
+            <h2>Jordan 1 Low Lemonade (Women's)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+            
+        </div>
+
+        <div>
+            <img src="wom.webp" width="240">
+            <h2>Jordan 1 Low New Emerald</h2>
+            <h2>(Women's)</h2>
+            <h2 class="cena">2,490 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="pan.webp" width="250">
+            <h2>Jordan 1 Low Black White Grey</h2>
+            <h2 class="cena">2,590 Kč</h2>
+        </div>
+
+        <div>
+            <img src="dv.webp" width="250">
+            <h2>Jordan 1 Retro Low OG Chicago</h2>
+            <h2>(2025)</h2>
+            <h2 class="cena">4,490 Kč</h2>
+        </div>
+    </div>
+
+        <div class="cisla">
+            <a onclick="jednicka()" href="Jordan.html">1</a>
+            <a class="aktivni">2</a>
+        </div>
+
+        <script>
+            function jednicka() {
+                window.location.href = "Jordan.html";
+            }
+        </script>
+
+</body>
+</html>

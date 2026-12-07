@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+     <style>
+        .fej button {
+            background: transparent;
+            border: none;
+            color: black;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .fej button:hover {
+            color: chartreuse;
+            text-decoration: underline;
+        }
+        .kontakt{
+            transition: 0.4s;
+        }
+        .kontakt :hover{
+            cursor: pointer;
+            color: chartreuse;
+        }
+          .okno input,
+        .okno textarea {
+            display: block;
+            width: 95%;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        .fe{
+            border: none;
+        }
+     </style>
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Script</title>
+</head>
+<body>
+     <div class="fej">
+        <button>HOME</button>
+        <button>ABOUT</button>
+        <button>SERVICE</button>
+        <button>DESIGN</button>
+        <button class="kontakt">CONTACT</button>
+     </div>
+
+     <div id="kontaktOkno" class="okno">
+        <h2>Contact Me</h2>
+
+         <input type="email" placeholder="Your Email">
+
+        <input type="text" placeholder="Subject">
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button onclick="zavritKontakt()">Close</button>
+        <button onclick="odeslat()">Send</button>
+    </div>
+
+    <script>
+function otevritKontakt() {
+    document.getElementById("kontaktOkno").style.display = "block";
+}
+
+function zavritKontakt() {
+    document.getElementById("kontaktOkno").style.display = "none";
+}
+
+function odeslat() {
+    alert("Děkuji za zprávu!");
+}
+</script>
+</html>

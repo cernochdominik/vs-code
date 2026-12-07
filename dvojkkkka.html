@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .cisla {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .cisla a {
+            text-decoration: none;
+            color: black;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .cisla a.aktivni {
+            background-color:rgb(221, 211, 211);
+            color: white;
+        }
+        .cisla a:hover {
+            color: aqua;
+            background-color: gray;
+        }
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover {
+            cursor: pointer;
+        }
+        .botky div:hover h2 {
+            color: aqua;
+        }
+        .botky div:hover .cena {
+            color: black;
+        }
+        .botky .cena {
+            font-size: 24px;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="botky">
+        <div>
+            <img src="thu.webp" width="262">
+            <h2>Jordan 4 Retro Red Thunderd</h2>
+            <h2 class="cena">14,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="px.webp" width="260">
+            <h2>Jordan 4 Retro Lightning (2021)</h2>
+            <h2>(PS)</h2>
+            <h2 class="cena">6,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="wl.webp" width="260">
+            <h2>Jordan 4 Retro Seafoam</h2>
+            <h2>(Women's)</h2>
+            <h2 class="cena">6,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="the.webp" width="260">
+            <h2>Jordan 4 Retro Thunder (2023)</h2>
+            <h2 class="cena">9,590 Kč</h2>
+        </div>
+    </div>
+
+
+    <div class="cisla">
+        <a onclick="jed()" href="Air Jordan 4.html">1</a>
+        <a class="aktivni">2</a>
+    </div>
+
+    <script>
+        function jed() {
+            window.location.href = "Air Jordan 4.html";
+        }
+    </script>
+</body>
+</html>

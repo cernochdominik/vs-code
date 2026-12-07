@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body{
+            background-color: chartreuse;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .PIJA{
+            display: flex;
+            gap: 30px;
+        }
+        .PIJA button{
+            align-items: center;
+            font-size: 60px;
+            color: brown;
+            text-align: center;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .PIJA button:hover {
+            color: black;
+            transform: scale(1.3);
+        }
+        .formular {
+    width: 400px;
+    margin: auto;
+    padding: 25px;
+    background-color: #222;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.formular h1 {
+    color: white;
+}
+
+.formular input,
+.formular textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #333;
+    color: white;
+    border: 1px solid gray;
+    border-radius: 7px;
+}
+
+.formular textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.formular button {
+    padding: 12px 25px;
+    background-color: aqua;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.formular button:hover {
+    background-color: white;
+}
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animace3</title>
+</head>
+<body>
+        <div class="PIJA">
+            <button onclick="predchozi()">❮</button>
+                <img  id="obrazek"  src="FC_Baník_Ostrava_(logo).svg" width="500">
+            <button onclick="dalsi()">❯</button>
+        </div>
+
+        <script>
+
+        let fotky = [
+            "sunset2.jpg",
+            "FC_Baník_Ostrava_(logo).svg",
+            "sunset3.jpg",
+        ];
+
+        let cislo = 0;
+
+        function dalsi() {
+
+            cislo++;
+
+            if (cislo >= fotky.length) {
+                cislo = 0;
+            }
+
+            document.getElementById("obrazek").src = fotky[cislo];
+
+        }
+
+        function predchozi() {
+
+            cislo--;
+
+            if (cislo < 0) {
+                cislo = fotky.length - 1;
+            }
+
+            document.getElementById("obrazek").src = fotky[cislo];
+
+        }
+
+    </script>
+
+
+    <div class="formular">
+        <h1>Kontaktujte nás</h1>
+
+        <form>
+            <input type="text" placeholder="Vaše jméno" required>
+
+            <input type="email" placeholder="Váš e-mail" required>
+
+            <input type="text" placeholder="Předmět" required>
+
+            <textarea placeholder="Vaše zpráva" required></textarea>
+
+            <button type="submit">Odeslat zprávu</button>
+        </form>
+    </div>
+
+</body>
+</html>

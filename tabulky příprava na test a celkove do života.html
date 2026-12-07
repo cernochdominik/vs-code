@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        th{
+            border: 2px black solid;
+        }
+        table{
+            border: 2px black solid;    
+            border-collapse: collapse;
+            text-align: center;
+            margin-left: 35%;
+            width: 40%;
+        }
+        td{
+            border: 2px black solid;
+        }
+        .tlacitko{
+            font-size: 40px;
+            color: black;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            transition: 0.4s;
+        }
+        .tlacitko:hover{
+            cursor: pointer;
+            color: chartreuse;
+            text-decoration: underline;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+</head>
+<body>
+    <table>
+    <tr>
+        <th colspan="6">Student record</th>
+    </tr>
+    <tr>
+        <th colspan="3">Personal record</th>
+        <th colspan="3">Academic Record</th>
+    </tr>
+    <tr>
+        <th rowspan="2">Name</th>
+        <th colspan="2">Address</th>
+        <th rowspan="2"><img src="FC_Baník_Ostrava_(logo).svg" width="50"></th>
+        <th rowspan="2">Percentage</th>
+        <th rowspan="2">Grade</th>
+    </tr>
+    <tr>
+        <td>Zip code</td>
+        <td>City</td>
+    </tr>
+    <tr>
+        <th>Name1</th>
+        <td>-</td>
+        <td>Rawalpindi</td>
+        <td>98</td>
+        <td>98%</td>
+        <td>A</td>
+    </tr>
+    <tr>
+        <th>Name2</th>
+        <td>-</td>
+        <td>Islamabad</td>
+        <td>98</td>
+        <td>98%</td>
+        <td>A</td>
+    </tr>
+    <tr>
+        <th>Name3</th>
+        <td>-</td>
+        <td>Lahore</td>
+        <td>98</td>
+        <td>98%</td>
+        <td>A</td>
+    </tr>
+    <tr>
+        <th>Name4</th>
+        <td>-</td>
+        <td>Karachi</td>
+        <td>98</td>
+        <td>98%</td>
+        <td>A</td>
+    </tr>
+
+    <p onclick="zprava()" class="tlacitko">CONTACT</p>
+
+        <script>
+        function zprava() {
+            alert("Jsi Poop( ͡° ͜ʖ ͡°)");
+            }
+        </script>
+
+
+        <p onclick="tlacitko()">OMABA</p>
+
+            <script>
+                function tlacitko() {
+                    window.location.href = "sunset.html";
+                }
+            </script>
+
+        
+            <h1 onclick="naWebovku()">HOME</h1>
+
+            <script>
+                function naWebovku() {
+                    window.location.href = "jebat acs.html";
+                }
+            </script>
+
+
+            
+
+
+</table>
+</body>
+</html>

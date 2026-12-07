@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+
+
+nav {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.hlavni-menu {
+    position: relative;
+}
+
+.hlavni-menu a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 25px;
+    left: -20px;
+    width: 180px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.hlavni-menu:hover .menu {
+    display: block;
+}
+.menu {
+    top: 100%;
+    left: -20px;
+    margin-top: 0;
+}
+
+.menu p {
+    padding: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.menu p:hover {
+    color: orange;
+}
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <nav>
+        <div class="hlavni-menu">
+            <a href="#">BOTY</a>
+
+            <div class="menu">
+                <p onclick="Low()">Air Jordan 1Low</p>
+                <p onclick="Mid()">Air Jordan 1Mid</p>
+                <p onclick="High()">Air Jordan 1High</p>
+                <p onclick="A()">Air Jordan 4</p>
+                </div>
+            </div>
+    </nav>
+
+
+    <script>
+        function Low() {
+            window.location.href = "Jordan.html"
+        }
+    </script>
+
+    <script>
+        function Mid() {
+            window.location.href = "Mid Jordan.html"
+        }
+    </script>
+
+
+
+    
+
+
+</body>
+</html>

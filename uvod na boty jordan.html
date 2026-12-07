@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body{
+            margin: 0;
+        }
+        .Nadpis{
+            display: flex;
+            gap: 4%;
+            margin-left: -5%;
+            justify-content: center;
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            color: yellow;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .Nadpis h1:hover{
+            text-decoration: underline;
+        }
+        .seznamadresy {
+            position: absolute;
+            margin-top: -31%;
+            left: 7%;
+            font-size: 25px;
+            color: rgb(142, 231, 190);
+        }
+        .seznamadresy:has(p:nth-child(-n+3):hover) p:nth-child(-n+3) {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(5):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(6):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .newsletter {
+            width: 600px;
+            margin: 100px auto;
+            margin-left: 65%;
+            margin-top: -10%;
+        }
+        .newsletter h2 {
+            font-size: 22px;
+            color: yellow;
+            margin-bottom: 25px;
+        }
+        .email {
+            display: flex;
+            gap: 15px;
+        }
+        .email input {
+            width: 400px;
+            height: 55px;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding-left: 15px;
+            font-size: 16px;
+        }
+        .email button {
+            background: #eeb52e;
+            border: none;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 0 25px;
+            cursor: pointer;
+        }
+        .email button:hover {
+            background: #d99c15;
+        }
+        .spike{
+            margin-left: 7%;
+            margin-top: 2%;
+            font-size: 50px;
+            font-family: fantasy;
+            color: orange;
+            text-shadow: 5px 5px 5px black;
+        }
+        .platba{
+            margin-left: 70%;
+            margin-top: -5%;
+        }
+        .cookies{
+            margin-left: 84%;
+            margin-top: -3%;
+            transition: 0.2;
+            font-size: 30px;
+            cursor: pointer;
+            color: rgb(142, 231, 190);
+        }
+        .cookies:hover{
+            color: aqua;
+            text-decoration: underline;
+        }
+        .animace2 p{
+            transition: 0.1s;
+            cursor: pointer;
+            min-height: 25px;
+            color: rgb(142, 231, 190);
+            font-size: 25px;
+            margin-left: -32%;
+        }
+        .animace2 p:hover{
+            text-decoration: underline;
+            color: aqua;
+        }
+        .hlavni-menu {
+            position: relative;
+        }
+        .hlavni-menu h1 {
+            cursor: pointer;
+        }
+        .menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 220px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px black;
+            z-index: 100;
+        }
+        .hlavni-menu:hover .menu {
+            display: block;
+        }
+        .menu p {
+            color: black;
+            font-size: 18px;
+            margin: 0;
+            padding: 12px;
+            cursor: pointer;
+        }
+        .menu p:hover {
+            color: rgb(142, 231, 190);
+            text-decoration: underline;
+        }
+        .obrazek {
+            filter: brightness(30%);
+            position: relative;
+            z-index: -1;
+        }
+        .hr{
+            margin-top: 9%;
+        }
+        .nad{
+            position: absolute;
+            margin-top: -52%;
+            color: yellow;
+            font-size: 48px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-left: 7%;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uvodní stránka Jordan</title>
+</head>
+<body>
+
+    
+    <img class="obrazek" src="jordan-.jpg" width="1700" height="890">
+
+    <h1 class="nad">Spike Boty Jordan</h1>
+
+
+
+        <div class="Nadpis">
+        <h1 onclick="H()">HOME</h1>
+           
+    <div class="hlavni-menu">
+        <h1>BOTY</h1>
+
+            <div class="menu">
+                <p onclick="Low()">Air Jordan 1 Low</p>
+                <p onclick="Mid()">Air Jordan 1 Mid</p>
+                <p onclick="High()">Air Jordan 1 High</p>
+                <p onclick="Air()">Air Jordan 4</p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+    
+
+    <script>
+        function Low() {
+            window.location.href = "Jordan.html"
+        }
+    </script>
+
+    <script>
+        function Mid() {
+            window.location.href = "Mid Jordan.html"
+        }
+    </script>
+
+    <script>
+        function High() {
+            window.location.href = "Hight Jordan.html"
+        }
+    </script>
+
+    <script>
+        function Air() {
+            window.location.href = "Air Jordan 4.html"
+        }
+    </script>
+
+
+
+
+
+
+    
+
+    <h1 style="position:absolute; top: 30%; left:7%; color: yellow; font-size: 50px;">Adresa</h1>
+
+    <div class="seznamadresy">
+        <p onclick="map()">Havelská 522/6</p>
+        <p onclick="map()">Praha 1 - Staré Město,</p>
+        <p onclick="map()">110 00</p>
+        <p>PO-NE | 11:00-20:00</p>
+        <p>+420 604 874 455</p>
+        <p>zakaznik@spikeprague.cz</p>
+            <div style="gap: 5%; display: flex;">
+                <img src="Instagram_logo_2022.svg" width="30">
+                <img src="discord.png" width="30">
+                <img src="pos.jpg" width="30">
+                <img src="fb.png" width="30">
+                <img src="tiktok-icon2.png" width="30">
+                <img src="Youtube_logo.png" width="40">
+            </div>
+    </div>
+
+    <script>
+         function map() {
+            window.location.href = "mapa.html";
+        }
+    </script>
+    
+
+    <h1 style="margin-left: 30%; margin-top: -35%; color: yellow; font-size: 50px;">Informace</h1>
+
+    <div style="margin-left: 47%;" class="animace2">
+        <p onclick="podminky()">Obchodní podmínky</p>
+        <p onclick="podminkyochrany()">Podmínky ochrany osobních údajů</p>
+        <p onclick="formular()">kontaktní formulář</p>
+        <p onclick="reklamace()">Reklamace a vrácení zboží</p>
+        <p onclick="H()">HOME</p>
+    </div>
+
+    
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+
+
+    <script>
+        function formular() {
+            window.location.href = "kontaktni formular.html";
+        }
+    </script>
+
+    <script>
+        function reklamace() {
+            window.location.href = "reklamace.html";
+        }
+    </script>
+
+    
+    <script>
+        function podminky() {
+            window.location.href = "obchodni podminky.html";
+        }
+    </script>
+    
+    <script>
+        function podminkyochrany() {
+            window.location.href = "obchodnipodminky.html";
+        }
+    </script>
+
+
+
+
+    <div class="newsletter">
+        <h2>NEWSLETTER</h2>
+
+        <div class="email">
+            <input type="email" placeholder="Váš e-mail">
+            <button>ODEBÍRAT</button>
+        </div>
+    </div>
+
+    <hr class="hr">
+
+    
+        <p class="spike"><em>SPIKE</em></p> 
+
+        <p style="margin-top: -6%; margin-left: 16%; color: rgb(142, 231, 190); font-size: 30px;">© Spike Prague. Všechna práva vyhrazena.</p>
+  
+    <div class="platba">
+        <img src="visa.png" width="50">
+        <img src="mas.svg" width="50">
+        <img src="pay.png" width="50">
+        <img src="dobírka.jpg" width="50">
+    </div>
+
+    <p class="cookies">Nastavení cookies</p>
+
+    
+
+</body>
+</html>

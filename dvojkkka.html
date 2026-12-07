@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover {
+            cursor: pointer;
+        }
+        .botky div:hover h2 {
+            color: aqua;
+        }
+        .botky div:hover .cena {
+            color: black;
+        }
+        .botky .cena {
+            font-size: 24px;
+        }
+        .cisla {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .cisla a {
+            text-decoration: none;
+            color: black;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .cisla a.aktivni {
+            background-color:rgb(221, 211, 211);
+            color: white;
+        }
+        .cisla a:hover {
+            color: aqua;
+            background-color: gray;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="botky">
+        <div>
+            <img src="or.webp" width="250">
+            <h2>Jordan 1 Mid Royal Blue Laser</h2>
+            <h2>Orange</h2>
+            <h2 class="cena">2,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="woú.webp" width="250">
+            <h2>Jordan 1 Mid University Blue</h2>
+            <h2>(Women's)</h2>
+            <h2 class="cena">2,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="aq.webp" width="250">
+            <h2>Jordan 1 Mid Aquatone</h2>
+            <h2 class="cena">4,790 Kč</h2> 
+        </div>
+
+        <div>
+            <img src="wp.webp" width="250">
+            <h2>Jordan 1 Mid Aqua Blue Tint</h2>
+            <h2>(Women's)</h2>
+            <h2 class="cena">3,390 Kč</h2>
+        </div>
+    </div>
+
+    <div class="cisla">
+        <a onclick="jenicka()" href="Mid Jordan.html">1</a>
+        <a class="aktivni">2</a>
+    </div>
+
+    <script>
+        function jednicka() {
+            window.location.href = "Mid Jordan.html";
+        }
+    </script>
+</body>
+</html>

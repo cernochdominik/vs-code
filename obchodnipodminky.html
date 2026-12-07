@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+        .help{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6%;
+            background-color: yellow;
+            display: flex;
+            align-items: center;
+        }
+        .Animace{
+            display: flex;
+            gap: 50px;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: max-content;
+            animation: posun 10s linear infinite;
+        }
+        @keyframes posun {
+            from {
+            transform: translateX(100vw);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+        }
+        .odkazy{
+            background-color: black;
+            display: flex;
+            text-align: center;
+            margin-top: 3%;
+            gap: 10%;
+            justify-content: center;
+        }
+        .odkazy h1 {
+            position: relative;
+            text-decoration: none;
+            color: aqua;
+            display: inline-block;
+        }
+        .odkazy h1::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: aqua;
+            bottom: -5px;
+            left: 0;
+            transition: 0.5s;
+        }
+        .odkazy h1:hover::after {
+            width: 100%;
+        }
+        .seznamadresy{
+            margin-left: 17%;
+            transition: 0.2;
+        }
+        .seznamadresy:has(p:nth-child(-n+3):hover) p:nth-child(-n+3) {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(5):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .seznamadresy p:nth-child(6):hover {
+            color: aqua;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .newsletter {
+            width: 600px;
+            margin: 100px auto;
+            margin-left: 65%;
+            margin-top: -10%;
+        }
+
+        .newsletter h2 {
+            font-size: 22px;
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        .email {
+            display: flex;
+            gap: 15px;
+        }
+
+        .email input {
+            width: 400px;
+            height: 55px;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding-left: 15px;
+            font-size: 16px;
+        }
+        .email button {
+            background: #eeb52e;
+            border: none;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 0 25px;
+            cursor: pointer;
+        }
+        .email button:hover {
+            background: #d99c15;
+        }
+        .spike{
+            margin-left: 17%;
+            font-size: 30px;
+            font-family: fantasy;
+            color: orange;
+            text-shadow: 5px 5px 5px black;
+        }
+        .platba{
+            margin-left: 70%;
+            margin-top: -3%;
+        }
+        .cookies{
+            margin-left: 86%;
+            margin-top: -2.5%;
+            transition: 0.2;
+            cursor: pointer;
+        }
+        .cookies:hover{
+            color: aqua;
+            text-decoration: underline;
+        }
+        .animace2 p{
+            transition: 0.1s;
+            cursor: pointer;
+            min-height: 20px;
+        }
+        .animace2 p:hover{
+            text-decoration: underline;
+            color: aqua;
+        }
+        .text2 p{
+            margin-left: 25%;
+        }
+        .text2 h2{
+            margin-left: 20%;
+        }
+        .text2 h1{
+            margin-left: 20%;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="help">
+        <div class="Animace">
+            <span>SPIKE</span>
+            <span>Air Jordan 1Low</span>
+            <span>Air Jordan 1Mid</span>
+            <span>Air Jordan 1High</span>
+            <span>Air Jordan 4</span>
+        </div>
+    </div>
+
+    <div class="odkazy">
+        <h1 onclick="LOW()">Air Jordan 1Low</h1>
+        <h1 onclick="MID()">Air Jordan 1Mid</h1>
+        <h1 onclick="High()">Air Jordan 1High</h1>
+        <h1 onclick="omaba()">Air Jordan 4</h1>
+
+    </div>
+
+    <script>
+        function LOW() {
+            window.location.href = "Jordan.html";
+        }
+    </script>
+
+    <script>
+        function MID() {
+            window.location.href = "MID Jordan.html";
+        }
+    </script>
+
+
+     <script>
+        function High() {
+            window.location.href = "Hight Jordan.html";
+        }
+    </script>
+
+    <script>
+       function omaba() {
+            window.location.href = "Air Jordan 4.html";
+        }
+    </script>
+
+<div class="text2">
+    <h1>Zásady ochrany osobních údajů</h1>
+    <br>
+    <br>
+    <h2>Základní ustanovení</h2>
+    <p>Správcem osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU) 2016/679 o ochraně fyzických osob v</p>
+    <p>souvislosti se zpracováním osobních údajů a o volném pohybu těchto údajů (dále jen: „GDPR”) je Spike Holding, s.r.o. IČ</p>
+    <p>23040700  se sídlem Nebušická 940, Nebušice (dále jen: „správce“).</p>
+    <p>Kontaktní údaje správce jsou</p>
+    <p>Adresa: Havelská 522/6 Praha 1 - Staré město, 110 00</p>
+    <br>
+    <p>Email: info@spikeprague.cz</p>
+    <br>
+    <p>Telefon: +420 604 874 455</p>
+    <br>
+    <p>Osobními údaji se rozumí veškeré informace o identifikované nebo identifikovatelné fyzické osobě; identifikovatelnou fyzickou</p>
+    <p>osobou je fyzická osoba, kterou lze přímo či nepřímo identifikovat, zejména odkazem na určitý identifikátor, například jméno,</p>
+    <p>identifikační číslo, lokační údaje, síťový identifikátor nebo na jeden či více zvláštních prvků fyzické, fyziologické, genetické,</p>
+    <p>psychické, ekonomické, kulturní nebo společenské identity této fyzické osoby.</p>
+    <p>Správce nejmenoval / jmenoval pověřence pro ochranu osobních údajů. Kontaktními údaji pověřence jsou: </p>
+    <h2>Zdroje a kategorie zpracovávaných osobních údajů</h2>
+    <p>Správce zpracovává osobní údaje, které jste mu poskytl/a nebo osobní údaje, které správce získal na základě plnění Vaší</p>
+    <p>objednávky.</p>
+    <p>Správce zpracovává Vaše identifikační a kontaktní údaje a údaje nezbytné pro plnění smlouvy.</p>
+    <h2>III. Zákonný důvod a účel zpracování osobních údajů</h2>
+    <br>
+    <p>Zákonným důvodem zpracování osobních údajů je</p>
+    <p>plnění smlouvy mezi Vámi a správcem podle čl. 6 odst. 1 písm. b GDPR,</p>
+    <p>oprávněný zájem správce na poskytování přímého marketingu (zejména pro zasílání obchodních sdělení a newsletterů) podle</p>
+    <p>čl. 6 odst. 1 písm. f GDPR,</p>
+    <p>Váš souhlas se zpracováním pro účely poskytování přímého marketingu (zejména pro zasílání obchodních sdělení a)</p>
+    <p>(newsletterů) podle čl. 6 odst. 1 písm. (a) GDPR ve spojení s § 7 odst. 2 zákona č. 480/2004 Sb., o některých službách</p>
+    <p>informační společnosti v případě, že nedošlo k objednávce zboží nebo služby.</p>
+    <p>Účelem zpracování osobních údajů je</p>
+    <p>vyřízení Vaší objednávky a výkon práv a povinností vyplývajících ze smluvního vztahu mezi Vámi a správcem; při objednávce</p>
+    <p>jsou vyžadovány osobní údaje, které jsou nutné pro úspěšné vyřízení objednávky (jméno a adresa, kontakt), poskytnutí</p>
+    <p>osobních údajů je nutným požadavkem pro uzavření a plnění smlouvy, bez poskytnutí osobních údajů není možné smlouvu</p>
+    <p>uzavřít či jí ze strany správce plnit,</p>
+    <p>zasílání obchodních sdělení a činění dalších marketingových aktivit.</p>
+    <p>Ze strany správce nedochází / dochází k automatickému individuálnímu rozhodování ve smyslu čl. 22 GDPR. S takovým</p>
+    <p>zpracováním jste poskytl/a svůj výslovný souhlas.</p>
+    <h2>Doba uchovávání údajů</h2>
+    <p>Správce uchovává osobní údaje</p>
+    <p>po dobu nezbytnou k výkonu práv a povinností vyplývajících ze smluvního vztahu mezi Vámi a správcem a uplatňování nároků z</p>
+    <p>těchto smluvních vztahů (po dobu 15 let od ukončení smluvního vztahu).</p>
+    <p>po dobu, než je odvolán souhlas se zpracováním osobních údajů pro účely marketingu, nejdéle 15 let, jsou-li osobní údaje</p>
+    <p>zpracovávány na základě souhlasu.</p>
+    <p>Po uplynutí doby uchovávání osobních údajů správce osobní údaje vymaže.</p>
+    <h2>Příjemci osobních údajů (subdodavatelé správce)</h2>
+    <p>Příjemci osobních údajů jsou osoby </p>
+    <p>podílející se na dodání zboží / služeb / realizaci plateb na základě smlouvy,</p>
+    <p>zajišťující služby provozování e-shopu (Shoptet) a další služby v souvislosti s provozováním e-shopu,</p>
+    <p>zajišťující marketingové služby.</p>
+    <p>Správce nemá / má v úmyslu předat osobní údaje do třetí země (do země mimo EU) nebo mezinárodní organizaci. Příjemci</p>
+    <p>osobních údajů ve třetích zemích jsou poskytovatelé mailingových služeb / cloudových služeb. </p>
+    <h2>Vaše práva</h2>
+    <p>Za podmínek stanovených v GDPR máte</p>
+    <p>právo na přístup ke svým osobním údajům dle čl. 15 GDPR,</p>
+    <p>právo opravu osobních údajů dle čl. 16 GDPR, popřípadě omezení zpracování dle čl. 18 GDPR.</p>
+    <p>právo na výmaz osobních údajů dle čl. 17 GDPR.</p>
+    <p>právo vznést námitku proti zpracování dle čl. 21 GDPR a</p>
+    <p>právo na přenositelnost údajů dle čl. 20 GDPR.</p>
+    <p>právo odvolat souhlas se zpracováním písemně nebo elektronicky na adresu nebo email správce uvedený v čl. III těchto</p>
+    <p>podmínek.</p>
+    <p>Dále máte právo podat stížnost u Úřadu pro ochranu osobních údajů v případě, že se domníváte, že bylo porušeno Vaší právo</p>
+    <p>na ochranu osobních údajů.</p>
+    <br>
+    <h2>VII. Podmínky zabezpečení osobních údajů</h2>
+    <br>
+    <p>Správce prohlašuje, že přijal veškerá vhodná technická a organizační opatření k zabezpečení osobních údajů.</p>
+    <p>Správce přijal technická opatření k zabezpečení datových úložišť a úložišť osobních údajů v listinné podobě, zejména …</p>
+    <p>Správce prohlašuje, že k osobním údajům mají přístup pouze jím pověřené osoby.</p>
+    <h2>VIII. Závěrečná ustanovení</h2>
+    <br>
+    <p>Odesláním objednávky z internetového objednávkového formuláře potvrzujete, že jste seznámen/a s podmínkami ochrany</p>
+    <p>osobních údajů a že je v celém rozsahu přijímáte.</p>
+    <p>S těmito podmínkami souhlasíte zaškrtnutím souhlasu prostřednictvím internetového formuláře. Zaškrtnutím souhlasu</p>
+    <p>potvrzujete, že jste seznámen/a s podmínkami ochrany osobních údajů a že je v celém rozsahu přijímáte.</p>
+    <p>Správce je oprávněn tyto podmínky změnit. Novou verzi podmínek ochrany osobních údajů zveřejní na svých internetových</p>
+    <p>stránkách a zároveň Vám zašle novou verzi těchto podmínek Vaši e-mailovou adresu, kterou jste správci poskytl/a.</p>
+    <br>
+    <br>
+    <p>Tyto podmínky nabývají účinnosti dnem 03.03.2023.</p>
+
+</div>
+
+    <hr>
+
+    <h1 style="margin-left: 17%;">Adresa</h1>
+
+    <div class="seznamadresy">
+        <p onclick="map()">Havelská 522/6</p>
+        <p onclick="map()">Praha 1 - Staré Město,</p>
+        <p onclick="map()">110 00</p>
+        <p>PO-NE | 11:00-20:00</p>
+        <p>+420 604 874 455</p>
+        <p>zakaznik@spikeprague.cz</p>
+            <div style="gap: 1%; display: flex;">
+                <img src="Instagram_logo_2022.svg" width="30">
+                <img src="discord.png" width="30">
+                <img src="pos.jpg" width="30">
+                <img src="fb.png" width="30">
+                <img src="tiktok-icon2.png" width="30">
+                <img src="Youtube_logo.png" width="40">
+            </div>
+    </div>
+
+    <script>
+         function map() {
+            window.location.href = "mapa.html";
+        }
+    </script>
+
+    <h1 style="margin-left: 47%; margin-top: -18.5%;">Informace</h1>
+
+    <div style="margin-left: 47%;" class="animace2">
+        <p onclick="podminky()">Obchodní podmínky</p>
+        <p onclick="podminkyochrany()">Podmínky ochrany osobních údajů</p>
+        <p onclick="formular()">kontaktní formulář</p>
+        <p onclick="reklamace()">Reklamace a vrácení zboží</p>
+        <p onclick="H()">HOME</p>
+        <p></p>
+    </div>
+
+    <script>
+        function H() {
+            window.location.href = "uvod na boty jordan.html";
+        }
+    </script>
+
+    <script>
+        function formular() {
+            window.location.href = "kontaktni formular.html";
+        }
+    </script>
+
+    <script>
+        function reklamace() {
+            window.location.href = "reklamace.html";
+        }
+    </script>
+    
+    <script>
+        function podminky() {
+            window.location.href = "obchodni podminky.html";
+        }
+    </script>
+    
+    <script>
+        function podminkyochrany() {
+            window.location.href = "obchodnipodminky.html";
+        }
+    </script>
+
+
+    <div class="newsletter">
+        <h2>NEWSLETTER</h2>
+
+        <div class="email">
+            <input type="email" placeholder="Váš e-mail">
+            <button>ODEBÍRAT</button>
+        </div>
+    </div>
+
+    <hr>
+
+    
+        <p class="spike"><em>SPIKE</em></p> 
+
+        <p style="margin-top: -3.6%; margin-left: 24%;">© Spike Prague. Všechna práva vyhrazena.</p>
+  
+    <div class="platba">
+        <img src="visa.png" width="50">
+        <img src="mas.svg" width="50">
+        <img src="pay.png" width="50">
+        <img src="dobírka.jpg" width="50">
+    </div>
+
+    <p class="cookies">Nastavení cookies</p>
+</body>
+</html>

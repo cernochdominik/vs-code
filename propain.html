@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body{
+            margin: 0; 
+        }
+        .nadpis{
+            display: flex;
+            font-size: 20px;
+            gap: 4%;
+            background-color: rgba(37, 33, 33, 0.74);
+            padding-left: 10%;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .nadpis p:hover{
+            color: rgb(0, 140, 255)
+        }
+        .podnadpis{
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            gap: 3%;
+            font-size: 25px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background-color: black;
+            padding-left: 10%;
+            cursor: pointer;
+        }
+        .podnadpis p:not(:first-child):hover{
+            color: rgb(0, 140, 255)
+        }
+        img{
+            display: block;
+        }
+        .clanek{
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 60%;
+            margin-top: -28%;
+            font-size: 30px;
+        }
+        .tlacitko{
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 60%;
+            margin-top: 0.5%;
+            font-size: 30px;
+            border: 2px solid black;
+            background-color: black;
+            color: white;
+            border-radius: 40px;
+            display: inline-block;
+            padding: 5px 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tlacitko:hover{
+            background-color: rgb(61, 52, 52);
+        }
+        .an{
+            margin-left: 5%;
+            margin-top: -54%;
+            position: absolute;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background-color: black;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 0, 0, 0.055);
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .an:hover{
+            background-color: rgb(61, 52, 52);
+        }
+        .ah{
+            margin-left: 18%;
+            margin-top: -54%;
+            position: absolute;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background-color: black;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 0, 0, 0.055);
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .ah:hover{
+            background-color: rgb(61, 52, 52);
+        }
+        .d{
+            border: 1px rgba(0, 0, 0, 0.89) solid;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: black;
+            background-color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            position: absolute;
+            margin-top: -7%;
+            margin-left: 5%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .d:hover{
+            background-color: rgb(58, 54, 54);
+        }
+        .al{
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background-color: black;
+            margin-top: 3%;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid rgba(0, 0, 0, 0.055);
+            margin-left: 42%;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .al:hover{
+            background-color: rgb(61, 52, 52);
+        }
+        .slider {
+            display: flex;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            gap: 12px;
+        }
+
+        .slider img {
+            flex: 0 0 calc(50% - 6px);
+            width: calc(50% - 6px);
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .slider button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slider button:hover {
+            color: orange;
+            ransform: translateY(-50%) scale(1.3);
+        }
+
+        .slider .leva {
+            left: 5px;
+        }
+        .slider .prava {
+            right: 5px;
+        }
+        .slider img.animace-dalsi {
+            animation: dalsiObrazek 0.4s ease;
+        }
+        .slider img.animace-predchozi {
+            animation: predchoziObrazek 0.4s ease;
+        }
+        @keyframes dalsiObrazek {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+        }
+        to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes predchoziObrazek {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .obr{
+            display: flex;
+            gap: 5%;
+            margin-left: 8%;
+        }
+        .lo{
+            margin-left: 8%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .se{
+            margin-left: 3.5%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .sea{
+            margin-left: 4.3%;
+            margin-top: 1.5%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+         .newsletter {
+            width: 1900px;
+            margin: 100px auto;
+            margin-left: 22%;
+            margin-top: 3%;
+        }
+
+        .newsletter h2 {
+            font-size: 22px;
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        .email {
+            display: flex;
+            gap: 15px;
+        }
+
+        .email input {
+            width: 650px;
+            height: 55px;
+            border: 2px solid black;
+            border-radius: 7px;
+            padding-left: 15px;
+            font-size: 16px;
+        }
+        .email button {
+            border: none;
+            border-radius: 50px;
+            border: 2px solid black;
+            color: white;
+            font-size: 20px;
+            padding: 0 45px;
+            background-color: black;
+            cursor: pointer;
+        }
+        .email button:hover {
+            background-color: rgb(61, 52, 52);
+        }
+        .kon{
+            margin-left: 22%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .konn{
+            margin-left: 12%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .konnn{
+            margin-left: 12%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .des{
+            border: 1px rgba(0, 0, 0, 0.89) solid;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: black;
+            background-color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            position: absolute;
+            margin-left: 79%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .des:hover{
+            background-color: rgb(58, 54, 54);
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="nadpis">
+        <p>CZ</p>
+        <p>Career</p>
+        <p style="margin-left: 65%;">Acound</p>
+    </div>
+
+    <div class="podnadpis">
+        <p style="font-weight: 1000; font-style: italic;">PROPAIN</p>
+        <p style="margin-left: 33%;">Bikes</p>
+        <p>E-Bikes</p>
+        <p>Parts</p>
+        <p>Outlet</p>
+        <p>Testride</p>
+        <p>Support</p>
+    </div>
+
+
+
+
+    
+
+
+    <img src="trick.jpg" width="1670" height="620">
+
+    <img src="table.jpg" width="1670" height="800">
+
+    <p style="position: absolute; margin-top: -60%; margin-left: 5%; font-size: 40px; color: white; font-family: Arial, Helvetica, sans-serif;">YOUR EKANO AL. YOUR BUILD.</p>
+    <p style="position: absolute; margin-top: -57%; margin-left: 5%; font-size: 26px; color: white; font-family: Arial, Helvetica, sans-serif;">Trail or Enduro – Full Power, your choice.</p>
+
+    
+        <p class="an">Ekano AL Trail</p>
+  
+
+        <p class="ah">Ekano AL Enduro</p>
+
+
+
+    <p style="position: absolute; margin-top: -14%; margin-left: 5%; font-size: 40px; color: white; font-family: Arial, Helvetica, sans-serif;">TRICKSHOT</p>
+    <p style="position: absolute; margin-top: -11%; margin-left: 5%; font-size: 26px; color: white; font-family: Arial, Helvetica, sans-serif;">Pop the Champain. Call the Shots.</p>
+
+    <p class="d">Discover now</p>
+
+    <img src="panp.jpg" width="700" style="margin-left: 10%; margin-top: 3%; border-radius: 5px;">
+
+    
+
+    <div class="clanek">
+        <p>VIDEO consultation online</p>
+        <p>Your perfect bike – configured live with us via video.</p>
+        <p style="font-size: 20px; line-height: 1;margin-top: 10%;">In a shared video session, we guide you step by step through your bike configuration:</p>
+        <p style="font-size: 20px; line-height: 1;">clear model recommendations, the right components, and all details on payment,</p>
+        <p style="font-size: 20px; line-height: 1;">leasing, and delivery.</p>
+    </div> 
+
+    <p class="tlacitko">Book a video consultation now</p>
+
+    <p style="font-family: Arial, Helvetica, sans-serif; font-size: 40px; margin-left: 10%;">YOUR RIDE. YOUR PROPAIN.</p>
+    <p style="font-family: Arial, Helvetica, sans-serif; font-size: 30px; margin-top: -1%; margin-left: 10%;">Share your ride with #mypropain</p>
+
+    <div style="display: flex;">
+        <img src="pani.webp" width="250" height="300" style="margin-left: 10%; border-radius: 5px;">
+        <img src="obr.webp" width="250" height="300" style="margin-left: 1%; border-radius: 5px;">
+        <img src="vyhral.webp" width="250" height="300" style="margin-left: 37.7%; border-radius: 5px;">
+    </div>
+
+    <div style="display: flex; margin-left: 10%; margin-top: 1%;">
+        <img src="koloa.webp" width="250" height="300" style="border-radius: 5px;">
+        
+        <img src="panis.webp" width="250" height="300" style="margin-left: 1%; border-radius: 5px;">
+        <img src="kolos.webp" width="600" height="615" style="margin-left: 1%; margin-top: -21%; border-radius: 5px;">
+        <img src="skace.webp" width="250" height="300" style="margin-left: 1%; border-radius: 5px;">
+    </div>
+
+    <div style="display: flex; margin-left: 10%; gap: 1%; margin-top: 1%; border-radius: 5px;">
+        <img src="lojza.webp" width="250" height="300" style="border-radius: 5px;">
+        <img src="koloe.webp" width="250" height="300" style="border-radius: 5px;">
+
+        <img src="de.jpg"  width="250" height="300" style="margin-left: 2.5%; border-radius: 5px;">
+        <img src="panie.webp" width="250" height="300" style="border-radius: 5px;">
+        <img src="he.webp"   width="250" height="300" style="margin-left: 3.2%; border-radius: 5px;">
+    </div>
+
+    <p class="al">Discover more</p>
+
+
+   <div class="slider">
+    <button class="sipka leva" onclick="predchozi()">❮</button>
+
+    <img id="obrazek1" src="sea.webp" style="border-radius: 5px;">
+    <img id="obrazek2" src="kur.jpg" style="border-radius: 5px;">
+    <img src="ns.jpg" alt="" style="border-radius: 5px;">
+    <img src="ds.jpg" alt="" style="border-radius: 5px;">
+    <img src="seam.webp" alt="" style="border-radius: 5px;">
+    <img src="pik.webp" alt="" style="border-radius: 5px;">
+    <img src="opa.jpg" alt="" style="border-radius: 5px;">
+
+    <button class="sipka prava" onclick="dalsi()">❯</button>
+</div>
+
+<script>
+let obrazky = [
+    "sea.webp",
+    "kur.jpg",
+    "ns.jpg",
+    "ds.jpg",
+    "seam.webp",
+    "pik.webp",
+    "opa.jpg"
+];
+
+let cislo = 0;
+
+function dalsi(){
+    cislo++;
+
+    if(cislo > obrazky.length - 2){
+        cislo = 0;
+    }
+
+    zobraz("animace-dalsi");
+}
+
+function predchozi(){
+    cislo--;
+
+    if(cislo < 0){
+        cislo = obrazky.length - 2;
+    }
+
+    zobraz("animace-predchozi");
+}
+
+function zobraz(animace){
+    let obrazek1 = document.getElementById("obrazek1");
+    let obrazek2 = document.getElementById("obrazek2");
+
+    obrazek1.className = "";
+    obrazek2.className = "";
+
+    void obrazek1.offsetWidth;
+
+    obrazek1.src = obrazky[cislo];
+    obrazek2.src = obrazky[cislo + 1];
+
+    obrazek1.classList.add(animace);
+    obrazek2.classList.add(animace);
+}
+</script>
+
+
+   <p style="margin-left: 10%; font-family: Arial, Helvetica, sans-serif; font-size: 40px; font-weight: 550;">NEWS</p>¨
+
+   <div class="obr">
+        <img src="c.jpg" width="400" height="300" style="border-radius: 5px;">
+        <img src="hers.jpg"  width="400" height="300" style="border-radius: 5px;">
+        <img src="kl.jpg"  width="400" height="300" style="border-radius: 5px;">
+    </div>
+    
+    <div style="display: flex;">
+        <div class="lo">
+            <h1 style="font-size: 20px;">Propain Bike Days</h1>
+            <p style="margin: 2px 0;">On October 10th and 11th, the Propain site will become a</p>
+            <p style="margin: 2px 0;">meeting place for the bike community.</p>
+            <p style="margin: 2px 0;">The grand OMV Cup final on Saturday features kids' races,</p>
+            <p style="margin: 2px 0;">community rides, the E-Bike Night Sprint, and plenty of</p>
+            <p style="margin: 2px 0;">action. Sunday's Gravel Day is all about gravel riding.</p>
+            <p style="margin: 2px 0;">Two days, one location and loads of fun.</p>
+ 
+        <br>
+
+            <p style="color: rgb(0, 140, 255);">Read more</p>
+        </div>
+
+        <div class="se">
+            <h1 style="font-size: 20px;">Five riders, one goal: Cerro Abajo</h1>
+            <p style="margin: 2px 0;">Stuttgart becomes a race track. Cerro Abajo is one of the</p>
+            <p style="margin: 2px 0;">most spectacular urban downhill events in the world –</p>
+            <p style="margin: 2px 0;">past stairs, over rooftops and through narrow streets,</p>
+            <p style="margin: 2px 0;">right through the city.</p>
+            <p style="margin: 2px 0;">This year, PROPAIN will be represented by five riders.</p>
+            <p style="margin: 2px 0;">Around 35 riders will compete for the title on September</p>
+            <p style="margin: 2px 0;">5th and 6th.</p>
+            <p style="color: rgb(0, 140, 255);">Read more</p>
+        </div>
+
+        <div class="sea">
+            <h1 style="font-size: 20px; margin: -12px 0;">THE ALL NEW HUGENE – SHORT STROKE.</h1>
+            <h1 style="font-size: 20px;">MAX STOKE.</h1>
+            <p style="margin: 2px 0;">The brand new HUGENE CF is here – your ultimate</p>
+            <p style="margin: 2px 0;">companion for your next trail adventure.</p>
+            <p style="margin: 2px 0;">Fresh colors, new geometry, and smart features</p>
+            <p style="margin: 2px 0;">guarantee full performance and envious glances on the</p>
+            <p style="margin: 2px 0;">trail.</p>
+            <p style="margin: 2px 0;">Ready for the next ride?</p>
+            <p style="color: rgb(0, 140, 255);">Read more</p>
+        </div>
+    </div>
+
+    <p class="des">More news</p>
+
+<div style="background-color: rgb(241, 237, 237); padding-top: 20px; padding-bottom: 20px;">
+    <h1 style="text-align: center; font-family: Arial, Helvetica, sans-serif; margin-top: 10%;">Join our newsletter</h1>
+    <p style="text-align: center; font-family: Arial, Helvetica, sans-serif;">Become part of the PROPAIN community and receive all updates about our products, athletes and insights with our newsletter.</p>
+
+    
+    <div class="newsletter">
+
+        <div class="email">
+            <input type="email" placeholder="Email Adress">
+            <button>Subscribe Now</button>
+        </div>
+    </div>
+
+    <div style="display: flex;">
+        <div class="kon">
+            <h1>About us</h1>
+            <p>Demo Days</p>
+            <p>Test centre</p>
+            <p>Headquarters</p>
+            <p>Career at PROPAIN</p>
+            <p>Athletes & Teams</p>
+        </div>
+
+        <div class="konn">
+            <h1>Support</h1>
+            <p>Service & Help</p>
+            <p>Service Partner</p>
+            <p>Information</p>
+            <p>FAQ</p>
+            <p>Shipping & delivery</p>
+            <p>Payment methods</p>
+            <p>Tech archive</p>
+        </div>
+
+        <div class="konnn">
+            <h1>Legal</h1>
+            <p>General terms and conditions</p>
+            <p>Right of withdrawal for consumers</p>
+            <p>Cancel contract</p>
+            <p>Battery & Disposal Information</p>
+            <p>Cookie notice</p>
+            <p>Privacy policy</p>
+            <p>Legal notice</p>
+        </div>
+    </div>
+
+    <p style="margin-left: 22%; margin-top: 4%;">© 2026 Propain Bicycles GmbH</p>
+
+</div>
+
+
+</body>
+</html>

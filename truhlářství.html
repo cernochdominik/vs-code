@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body{
+            background-color: rgb(161, 147, 142);
+        }
+        .hlavicka{
+            width: 100%;
+            height: 130px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nadpis{
+            display: flex;
+            gap: 4%;
+            margin-top: -4.4%;
+            font-size: 20px;
+            margin-left: 20%;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .nadpis p:hover{
+            color: #e0a56e;
+            text-decoration: underline;
+        }
+        .enpf h1{
+            margin-left: 5%;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 100;
+        }
+        .enpf p{
+            margin-top: -1.5%;
+            margin-left: 2.4%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .poptavka {
+            background-color: #d99454;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            padding: 12px 48px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            top: -55px;
+            margin-left: 80%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .poptavka:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .pod{
+            margin-left: 13%;
+            font-size: 45px;
+            margin-top: 10%;
+            line-height: 0.2;
+            font-family: cursive;
+        }
+        .c {
+            background-color: rgba(255, 252, 99, 0.808);
+            width: 750px;
+            margin-top: 10%;
+            padding: 20px;
+            margin-left: 13%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 35px;
+        }
+        .hv {
+            font-size: 35px;
+            line-height: 0.2;
+            margin: 0;
+        }
+        .hc {
+            font-size: 35px;
+            line-height: 0.2;
+            margin: 0;
+        }
+        .l{
+            position: relative;
+            top: -330px;
+            margin-left: 13%;
+            font-size: 35px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: rgba(255, 252, 99, 0.808);
+            display: inline-block;
+            border-radius: 45px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .l:hover{
+            transform: translateY(-6px);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .x{
+            position: relative;
+            top: -330px;
+            margin-left: 6.5%;
+            font-size: 35px;
+            font-family: Arial, Helvetica, sans-serif;
+            display: inline-block;
+            border-radius: 45px;
+            background-color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .x:hover{
+            transform: translateY(-6px);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="hlavicka">
+        <div class="enpf">
+            <h1>ENPF</h1>
+            <P>KUCHYNĚ A NÁBYTEK</P>
+        </div>
+
+
+        <div class="nadpis">
+            <p>Úvod</p>
+            <p>Kuchyně</p>
+            <p>Vestavěné skříně</p>
+            <p>Interiér na klíč</p>
+            <p>Komerční sektor</p>
+            <p>Kontakt</p>
+        </div>
+
+        <button class="poptavka">Nezávazná poptávka</button>
+    </div>
+
+    <div class="pod">
+        <p><strong>Vestavěné skříně, co sedí</strong></p>
+        <p><strong>dokonale.</strong> Nábytek podle</p>
+        <p>vás.</p>
+    </div>
+
+    <div class="c">
+        <div class="hv">
+            <p style="margin-left: 22%;">Google</p>
+            <p style="margin-left: -7%;">4,9 ⭐⭐⭐⭐⭐</p>
+            <p style="margin-left: 14%;">76+recenzí</p>
+        </div>
+
+        <div class="hc">
+            <p style="margin-left: 25%;">Firmy.cz</p>
+            <p>4,9 ⭐⭐⭐⭐⭐</p>
+            <p style="margin-left: 19%;">56+recenzí</p>
+        </div>
+    </div>
+
+    <p class="l">Navrhněte mi...</p>
+
+    <p class="x">Prohlédnout Reference</p>
+
+
+   <img src="kuchyn.jpg" width="500" style="position: absolute; top: 160px; right: 50px; border-radius: 58px;">
+
+
+</body>
+</html>

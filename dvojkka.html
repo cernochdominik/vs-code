@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover {
+            cursor: pointer;
+        }
+        .botky div:hover h2 {
+            color: aqua;
+        }
+        .botky div:hover .cena {
+            color: black;
+        }
+        .botky .cena {
+            font-size: 24px;
+        }
+        .cisla {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .cisla a {
+            text-decoration: none;
+            color: black;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .cisla a.aktivni {
+            background-color:rgb(221, 211, 211);
+            color: white;
+        }
+        .cisla a:hover {
+            color: aqua;
+            background-color: gray;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="botky">
+        <div>
+            <img src="ž.webp" width="292">
+            <h2>Jordan 1 Retro High Lucky Green</h2>
+            <h2>(Women's)</h2>
+            <h2 class="cena">4,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="fr.webp" width="267">
+            <h2>Jordan 1 Retro High OG SP</h2>
+            <h2>Fragment x Union LA Varsity Red Sport Royal</h2>
+            <h2 class="cena">9,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="chic.webp" width="290">
+            <h2>Jordan 1 Retro High Satin Snake </h2>
+            <h2>Chicago (Women's)</h2>
+            <h2 class="cena">3,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="wr.webp" width="270">
+            <h2>Jordan 1 High OG Ruby (Women's)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="met.webp" width="262">
+            <h2>Jordan 1 Retro High OG Black </h2>
+            <h2>Metallic Gold</h2>
+            <h2 class="cena">3,290 Kč</h2>
+        </div>
+
+        <div>
+            <img src="sha.webp" width="267">
+            <h2>Jordan 1 Retro High OG</h2>
+            <h2>Shattered Backboard (2025)</h2>
+            <h2 class="cena">2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="pur.webp" width="297">
+            <h2>Jordan 1 Retro High Court</h2>
+            <h2>Purple White</h2>
+            <h2 class="cena">6,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="ste.webp" width="290">
+            <h2>Jordan 1 Retro High OG True Blue</h2>
+            <h2 class="cena">5,690 Kč</h2>
+        </div>
+    </div>
+
+
+    <div class="cisla">
+        <a onclick="jednicka()" href="Hight Jordan.html">1</a>
+        <a class="aktivni">2</a>
+    </div>
+
+    <script>
+        function jednicka() {
+            window.location.href = "Hight Jordan.html";
+        }
+    </script>
+</body>
+</html>

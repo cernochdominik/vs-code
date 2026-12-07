@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .help{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6%;
+            background-color: yellow;
+            display: flex;
+            align-items: center;
+        }
+        .Animace{
+            display: flex;
+            gap: 50px;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: max-content;
+            animation: posun 10s linear infinite;
+        }
+        @keyframes posun {
+            from {
+            transform: translateX(100vw);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+        }
+        .nadpis{
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-decoration: underline;
+        }
+        .botky{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .botky div:hover{
+            cursor: pointer;
+            color: aqua;
+
+        }
+        .odkazy{
+            display: flex;
+            text-align: center;
+            margin-top: 5%;
+            gap: 10%;
+            justify-content: center;
+        }
+        .odkazy h1 {
+            position: relative;
+            text-decoration: none;
+            color: aqua;
+            display: inline-block;
+        }
+        .odkazy h1::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: aqua;
+            bottom: -5px;
+            left: 0;
+            transition: 0.5s;
+        }
+        .odkazy h1:hover::after {
+            width: 100%;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="help">
+        <div class="Animace">
+            <span>Air Jordan 1Low</span>
+            <span>Air Jordan 1Mid</span>
+            <span>Air Jordan 1High</span>
+            <span>Air Jordan 4</span>
+        </div>
+    </div>
+
+
+    <div class="odkazy">
+        <h1 onclick="MID()">Air Jordan 1Mid</h1>
+        <h1 onclick="High()">Air Jordan 1High</h1>
+        <h1 onclick="omaba()">Air Jordan 4</h1>
+    </div>
+
+    <script>
+        function MID() {
+            window.location.href = "MID Mid Jordan.html";
+        }
+    </script>
+
+
+    <h1 class="nadpis">Air Jordan 1Low</h1>
+
+    <div class="botky">
+        <div>
+            <img src="joe.webp" width="262">
+            <h2>Jordan 1 Low Aura Squadron Blue</h2>
+            <h2>2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="cervene.webp" width="250">
+            <h2>Jordan 1 Low OG Starfish</h2>
+            <h2>(Women's)</h2>
+            <h2>4,790 Kč</h2>
+        </div>
+
+        <div>
+            <img src="cerne.webp" width="250">
+            <h2>Jordan 1 Low Triple Black</h2>
+            <h2>2,990 Kč</h2>
+        </div>
+
+        <div>
+            <img src="bilo cerne.webp" width="250">
+            <h2>Jordan 1 Low Easter Pastel Tie-</h2>
+            <h2>Dye (GS)</h2>
+            <h2>3,990 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="zelene.avif" width="250">
+            <h2>Jordan 1 Low SE New Emerald</h2>
+            <h2>2,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="cervenoucke.webp" width="250">
+            <h2>Jordan 1 Low Black Very Berry</h2>
+            <h2>(GS)</h2>
+            <h2>2,290 Kč</h2>
+        </div>
+
+        <div>
+            <img src="ruzove.webp" width="250">
+            <h2>Jordan 1 Low Pink Red (GS)</h2>
+            <h2>2,790 Kč</h2>
+        </div>
+
+        <div>
+            <img src="cerneff.webp" width="250">
+            <h2>Jordan 1 Low Diamond Shorts</h2>
+            <h2>4,990 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="zlute.webp" width="250">
+            <h2>Jordan 1 Low Pollen</h2>
+            <h2>2,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="2.webp" width="250">
+            <h2>Jordan 1 Low Purple Magenta</h2>
+            <h2>(Women's)</h2>
+            <h2>2,890 Kč</h2>
+        </div>
+
+        <div>
+            <img src="ruzovoucke.webp" width="250">
+            <h2>Jordan 1 Low SE Arctic Punch</h2>
+            <h2>6,090 Kč</h2>
+        </div>
+
+        <div>
+            <img src="tmavsi.webp" width="250">
+            <h2>Jordan 1 Low Stealth French Blue</h2>
+            <h2>(Women's)</h2>
+            <h2>2,290 Kč</h2>
+        </div>
+    </div>
+    
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="tmae.webp" width="250">
+            <h2>Jordan 1 Low Green Toe</h2>
+            <h2>2,290 Kč</h2>
+        </div>
+
+        <div>
+            <img src="modre.webp" width="250">
+            <h2>Jordan 1 Retro Low OG Mystic</h2>
+            <h2>Navy (Women's)</h2>
+            <h2>2,390 Kč</h2>
+        </div>
+
+        <div>
+            <img src="hned.webp" width="250">
+            <h2>Jordan 1 Low Team Red (Women's)</h2>
+            <h2>2,790 Kč</h2>
+        </div>
+
+        <div>
+            <img src="cer.webp" width="250">
+            <h2>Jordan 1 Low Black Guava Ice</h2>
+            <h2>(Women's)</h2>
+            <h2>3,390 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="orn.webp" width="250">
+            <h2>Jordan 1 Low Taxi</h2>
+            <h2>2,290 Kč</h2>
+        </div>
+
+        <div>
+            <img src="h.webp" width="250">
+            <h2>Jordan 1 Low Ashen Slate</h2>
+            <h2>3,390 Kč</h2>
+        </div>
+
+        <div>
+            <img src="b.webp" width="250">
+            <h2>Jordan 1 Low White Light Madder</h2>
+            <h2>Root (GS)</h2>
+            <h2>2,490 Kč</h2>
+        </div>
+
+        <div>
+            <img src="zvlast.webp" width="250">
+            <h2>Jordan 1 Low Pinksicle Orange</h2>
+            <h2>(GS)</h2>
+            <h2>2,690 Kč</h2>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="botky">
+        <div>
+            <img src="cern.webp" width="250">
+            <h2>Jordan 1 Low Tumbled Leather</h2>
+            <h2>Black (GS)</h2>
+            <h2>2,690 Kč</h2>
+        </div>
+
+        <div>
+            <img src="fuj.webp" width="250">
+            <h2>Jordan 1 Retro Low OG SP Travis</h2>
+            <h2>Scott Shy Pink</h2>
+            <h2>15,590 Kč</h2>
+        </div>
+
+        <div>
+            <img src="ru.webp" width="250">
+            <h2>Jordan 1 Low Valentine’s Day (GS)</h2>
+            <h2>2,890 Kč</h2>
+            
+        </div>
+
+        <div>
+            <img src="y.webp" width="250">
+            <h2>Jordan 1 Retro Low OG SP Travis</h2>
+            <h2>Scott Canary (Women's)</h2>
+            <h2>16,490 Kč</h2>
+        </div>
+    </div>
+
+
+
+
+</body>
+</html>

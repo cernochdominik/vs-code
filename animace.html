@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        button{
+            background-color: black;
+            color: aqua;
+            padding: 30px 45px;
+            font-size: 30px;
+            border-radius: 10px;
+            border: 2px solid aqua;
+            cursor: grabbing;
+            transition: 0.4s;
+        }
+        button:hover{
+            background: linear-gradient(-90deg, black, purple, aqua);
+            transform: scale(1.25);
+            box-shadow: 0px 0px 20px black, 2px 2px 2px purple, 2px 2px 2px gray;
+            color: yellow;
+        }
+        
+    </style>
+    
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 20%;">
+         <button>Click</button>
+    </div>
+</body>
+</html>
+<style>
+body {
+    animation: otaceni 5s linear infinite;
+}
+@keyframes otaceni {
+    from {
+        filter: hue-rotate(0deg);
+    }
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+</style>
+
+<style>
+.jazyk {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+.jazyk select {
+    background-color: black;
+    color: aqua;
+    padding: 12px;
+    border: 2px solid aqua;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+
+<div class="jazyk">
+    <select>
+        <option>🌐 Jazyk</option>
+        <option>🇨🇿 Čeština</option>
+        <option>🇬🇧 English</option>
+    </select>
+</div>
+
+

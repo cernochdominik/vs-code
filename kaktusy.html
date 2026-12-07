@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body{
+            margin: 0;
+        }
+        .ter{
+            display: flex;
+            position: absolute;
+            margin-top: -64%;
+            font-size: 25px;
+            margin-left: 2%;
+            gap: 70px;
+        }
+        .ter2{
+            transition: 0.1s;
+        }
+        .ter2:hover{
+            cursor: pointer;
+            color: chartreuse;
+            text-decoration: underline;
+        }
+        .gef{
+            position: absolute;
+            margin-top: -33%;
+            margin-left: 3%;
+            background-color: black;
+            padding: 2% 13%;
+            border-radius: 15px;
+        }
+        .lek{
+            position: absolute;
+            margin-top: -32%;
+            margin-left: 32%;
+        }
+        .hre{
+            position: absolute;
+            background-color: black;
+            padding: 2.8% 10%;
+            margin-left: 60%;
+            margin-top: -33%;
+            border-radius: 15px;
+        }
+        .dob{
+            position: absolute;
+            display: flex;
+            margin-left: 82%;
+            margin-top: -28%;
+            color: aliceblue;
+            font-size: 35px;
+            gap: 4%;
+        }
+        .ver{
+            gap: 4%;
+        }
+        .plr{
+            transition: 0.1s;
+        }
+        .plr:hover{
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .ber{
+            transition: 0.1s;
+        }
+        .ber:hover{
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .xs {
+            transition: 0.1s;
+        }
+        .xs:hover {
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="kaktusy.webp" width="1640">
+
+    <div class="ter">
+        <p style="margin-right: 120px;">🌵KAK<span style="color: chartreuse;">TUSY</span></p>
+        <p class="ter2">🏠DOMŮ</p>
+        <p class="ter2">🌵O KAKTUSECH</p>
+        <p class="ter2">🖼️ GALERIE</p>
+        <p class="ter2">🛒 E SHOP</p>
+        <p class="ter2">☎️KONTAKT</p>
+    </div>
+
+    <div style="display: flex; position: absolute; margin-top: -62.5%; margin-left: 90%;">
+        <img src="Instagram_logo_2022.svg" width="40">
+        <img src="Youtube_logo.png" width="60" height="39%">
+        <img src="tiktok-icon2.png" width="40" height="20%">
+    </div>
+
+
+    <div style="position: absolute; display: flex; margin-top: -60%; margin-left: 10%; font-size: 70px; transform: rotate(-3deg);">
+        <p>KAK</p>
+        <p style="color: chartreuse;">TUSY</p>
+    </div>
+
+    <p style="transform: rotate(-3deg); position: absolute; margin-left: 10%; margin-top: -50%; font-size: 30px;">Malé pichlavé zazraky přírody</p>
+
+    
+        <p onclick="fer()" class="xs"   style="margin-left: 13%; position: absolute; margin-top: -44%; font-size: 30px; border: 2px chartreuse solid; border-radius: 15px; background-color: black; color: chartreuse; padding: 15px 25px">Prohlednou Galerii</p>
+    
+
+    <script>
+        function fer () {
+            window.location.href = "obrazky kaktusy.html"
+        }
+    </script>
+
+    <div class="gef">
+        <img src="kaktusy.webp" width="400" style="border-radius: 15px; margin-left: -40%; border-radius: 15px;">
+    </div>
+
+    <div class="lek">
+        <div style="display: flex; font-size: 36px;" class="ver">
+            <p style="color: aliceblue;">O</p>
+            <p style="color: chartreuse;">Kaktusech</p>
+        </div>
+
+            <div style="font-size: 26px;">
+                <p style="margin: 0; color: aliceblue;">Kaktusy jsou fascinující rostliny,</p>
+                <p style="margin: 0; color: aliceblue;">které přežíjí v těch nejtěžších</p>
+                <p style="margin: 0; color: aliceblue;">podmínkách. Objevte jejich svět!</p>
+                <p onclick="informace()"  style="color: chartreuse; border: 2px chartreuse solid; padding: 2% 7%; display: inline-block; border-radius: 15px;" class="plr">Zjistit více</p>
+            </div>
+    </div>
+
+
+        <script>
+            function informace () {
+                window.location.href = "informace kaktusy.html"
+            }
+        </script>
+
+
+    <div class="hre">
+        <img src="kaktusek.jpg" width="300" style="margin-left: -40%; border-radius: 15px;">
+    </div>
+
+    <div class="dob">
+        <p style="margin: -5% 0;">NAŠE</p>
+        <p style="margin: -5% 0; color: chartreuse;">GALERIE</p>
+    </div>
+
+    <div style="margin-left: 82%; position: absolute; margin-top: -26%; font-size: 26px; color: aliceblue; ">
+        <p>Podílejte se na naše</p>
+        <p style="margin: -13% 0;">nejkrasnější kaktusy.</p>
+    </div>
+
+    <p onclick="obrazky()"   style="margin-left: 82%; position: absolute; margin-top: -19%; font-size: 26px; color: chartreuse; border: 2px chartreuse solid; padding: 0.2% 1%; border-radius: 15px;" class="ber">Otevři galerii</p>
+    
+    <script>
+        function obrazky () {
+            window.location.href = "obrazky kaktusy.html"
+        }
+    </script>
+
+
+</body>
+</html>

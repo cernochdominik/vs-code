@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        .okno {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            color: white;
+            border: 2px solid chartreuse;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            z-index: 1000;
+        }
+
+        .okno input,
+    .okno textarea {
+        display: block;
+        width: 95%;
+        margin-bottom: 15px;
+        padding: 10px;
+    }
+    .fe{
+        border: none;
+    }
+    th{
+        border: 2px black solid;
+    }
+    table{
+        border-collapse: collapse;
+        text-align: center;
+        border: 2px black solid;
+        padding: 30px;
+    }
+    td{
+        border: 2px black solid;
+    }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Jmeno Prijmeni</h1>
+    <h2>Neco</h2>
+    <p>nevim text</p>
+    <hr>
+    <h1>Jiný nadpis</h1>
+    <div style="margin-left: 4%; margin-top: 2%;">
+        <p style="margin: 5px 0px;">sasfsffasgfdshsfdg</p>
+        <p style="margin: 5px 0px;">sasfsffasgfdshs<strong>sdf</strong>faasfddg</p> 
+        <p style="margin: 5px 0px;">af</p>
+    </div>
+    <hr>
+    <h1>Třetí nadpis</h1>
+    <img src="FC_Baník_Ostrava_(logo).svg" width="400">
+
+
+
+    <ul style="list-style-type: upper-latin;">
+       <li>První polozka
+        <ul style="list-style-type: decimal;">
+            <li>První podlozka
+                <ul style="list-style-type: square;">
+                    <li>první podpolozka</li>
+                    <li>druha podpolozka</li>
+                </ul>
+            </li>
+            <li>Druha podlozka
+                <ul>
+                    <li>prvni podpolozka</li>
+                </ul>
+            </li>
+        </ul>
+       </li>
+       <li>Druha polozka
+        <ul style="list-style-type: decimal;">
+            <li>První podlozka
+                <ul style="list-style-type: square;">
+                    <li>První podpolozka</li>
+                    <li>Druha podpolozka</li>
+                </ul>
+            </li>
+        </ul>
+       </li>
+    </ul>
+
+
+    <em>asfdafsdasdf</em>
+    x<sup>2</sup>
+    x<sub>4</sub>x
+
+    <button class="fe" onclick="otevritKontakt()">CONTACT</button>
+
+    <div id="kontaktOkno" class="okno">
+        <h2>Contact Me</h2>
+
+         <input type="email" placeholder="Your Email">
+
+        <input type="text" placeholder="Subject">
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button onclick="zavritKontakt()">Close</button>
+        <button onclick="odeslat()">Send</button>
+    </div>
+
+    <script>
+function otevritKontakt() {
+    document.getElementById("kontaktOkno").style.display = "block";
+}
+
+function zavritKontakt() {
+    document.getElementById("kontaktOkno").style.display = "none";
+}
+
+function odeslat() {
+    alert("Děkuji za zprávu!");
+}
+</script>
+
+    <table>
+        <tr>
+            <th colspan="3">1</th>
+            <td rowspan="2">2</td>
+            <td colspan="2">3</td>
+            <td rowspan="3">N</td>
+        </tr>
+        <tr>
+            <th>4</th>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+        </tr>
+        <tr>
+            <th colspan="2">9</th>
+            <td colspan="2">10</td>
+            <td colspan="2">N</td>
+        </tr>
+        <tr>
+            <th colspan="8">8</th>
+        </tr>
+        <tr>
+            <th>N</th>
+            <td>N</td>
+            <td>N</td>
+            <td>N</td>
+            <td>N</td>
+            <td>N</td>
+            <td>N</td>
+        </tr>
+    </table>
+
+</body>
+</html>

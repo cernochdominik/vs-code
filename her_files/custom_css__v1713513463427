@@ -1,0 +1,11 @@
+.inptwget_sumbt {
+    color: #009ee0 !important;
+}
+.siq-send-button,
+.siq-send-button:before {
+color: #009ee0 !important;
+}
+
+.inptwget_sumbt,.inptwget_sumbt .sqico-larrow:before {
+    color: #009ee0 !important;
+}
